@@ -6056,7 +6056,6 @@
   }
 
   function renderMemoryGame(meta, session) {
-    const canAnswer = session.roundPhase === "answer" && !session.showingSequence;
     const phaseSecondsLeft = getMentalPhaseSecondsLeft(session);
     const phaseLabel = session.roundPhase === "show"
       ? tr({ en: "Watch the full sequence", es: "Mira la secuencia completa" })
