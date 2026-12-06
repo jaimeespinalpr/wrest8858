@@ -24,7 +24,7 @@ const APP_ASSET_BASE_URL = (() => {
   }
 })();
 const PDF_LIB_SRC = "https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js";
-const COACH_PLANNER_DOMAIN_SRC = new URL("coach-planner.js?v=20261205-ygn-planner1", APP_ASSET_BASE_URL).href;
+const COACH_PLANNER_DOMAIN_SRC = new URL("coach-planner.js?v=20261205-layout-audit3", APP_ASSET_BASE_URL).href;
 const MESSAGES_DOMAIN_SRC = new URL(`messages-domain.js?v=${DOMAIN_ASSET_VERSION}`, APP_ASSET_BASE_URL).href;
 const WPL_SCRIPT_LOADS = new Map();
 const TEAM_CHAT_THREAD_ID = "team-chat";

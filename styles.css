@@ -10012,13 +10012,6 @@ svg{
 }
 
 .planner-toolbar{
-  position: sticky;
-  top: 10px;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
   flex-wrap: wrap;
   padding: 12px;
   border: 1px solid rgba(104, 132, 177, 0.28);
@@ -10028,11 +10021,7 @@ svg{
 }
 
 .planner-track-switch{
-  position: relative;
-  z-index: 20;
-  display: flex;
   flex-wrap: wrap;
-  gap: 8px;
   padding: 10px;
   border: 1px solid rgba(104, 132, 177, 0.24);
   border-radius: 12px;
@@ -10040,8 +10029,6 @@ svg{
 }
 
 .planner-track-btn{
-  position: relative;
-  z-index: 21;
   cursor: pointer;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -10049,7 +10036,6 @@ svg{
   color: #d7e7ff;
   font-weight: 700;
   padding: 8px 14px;
-  min-height: 44px;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
@@ -11227,25 +11213,16 @@ svg{
   object-fit: contain;
 }
 
-.planner-meta-boxes{
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  align-items: stretch;
-}
+
 
 .planner-meta-boxes label{
-  display: grid;
-  grid-template-rows: auto auto auto;
   align-content: start;
-  gap: 8px;
   padding: 10px;
   border-radius: 12px;
   border: 1px solid rgba(124, 147, 183, 0.28);
   background: rgba(12, 25, 45, 0.84);
   font-weight: 600;
   color: #dce8f8;
-  min-height: 124px;
 }
 
 .planner-meta-boxes label > span{
@@ -11294,15 +11271,7 @@ svg{
   margin: 0;
 }
 
-.planner-total-time-editor{
-  display: grid;
-  grid-template-columns: 42px minmax(96px, 120px) 42px;
-  gap: 8px;
-  align-items: center;
-  justify-content: flex-start;
-  width: 100%;
-  max-width: 100%;
-}
+
 
 .planner-total-time-editor button{
   min-height: 54px;
@@ -11319,15 +11288,12 @@ svg{
 }
 
 .planner-table-wrap{
-  overflow-x: auto;
   border-radius: 10px;
   border: 1px solid rgba(104, 132, 177, 0.24);
 }
 
 .planner-table{
-  width: 100%;
   border-collapse: collapse;
-  min-width: 560px;
   background: rgba(8, 17, 31, 0.82);
   table-layout: fixed;
 }
@@ -11347,11 +11313,7 @@ svg{
 }
 
 .planner-category-title{
-  display: flex;
-  align-items: center;
-  gap: 8px;
   margin-bottom: 6px;
-  position: relative;
 }
 
 .planner-section-move-btns{
@@ -11362,10 +11324,6 @@ svg{
 }
 
 .planner-row-category-input{
-  position: relative;
-  z-index: 3;
-  flex: 1;
-  min-height: 36px;
   pointer-events: auto;
   -webkit-user-select: text;
   user-select: text;
@@ -11381,15 +11339,10 @@ svg{
 }
 
 .planner-row-controls{
-  display: flex;
-  gap: 8px;
   margin-bottom: 8px;
-  position: relative;
 }
 
-.planner-row-controls select{
-  flex: 1;
-}
+
 
 .planner-add-manual-btn,
 .planner-remove-item-btn{
@@ -11407,17 +11360,9 @@ svg{
 
 .planner-items-list{
   margin: 0;
-  padding-left: 18px;
-  display: grid;
-  gap: 7px;
 }
 
-.planner-items-list li{
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-  position: relative;
-}
+
 
 .planner-item-move-btns{
   display: flex;
@@ -11457,12 +11402,7 @@ svg{
 }
 
 .planner-items-list textarea{
-  position: relative;
-  z-index: 3;
-  flex: 1;
-  min-height: 24px;
   resize: none;
-  overflow: hidden;
   padding: 4px 6px;
   border-radius: 8px;
   border: 1px solid rgba(124, 147, 183, 0.28);
@@ -11477,14 +11417,10 @@ svg{
   flex: 0 0 38px;
 }
 
-.planner-time-cell{
-  width: clamp(110px, 16vw, 150px);
-}
+
 
 .planner-time-cell input{
-  width: 100%;
   text-align: center;
-  min-height: 58px;
   font-size: 1.24rem;
   font-weight: 800;
 }
@@ -11564,7 +11500,7 @@ svg{
 .planner-modal{
   position: fixed;
   inset: 0;
-  z-index: 80;
+  z-index: 1100;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   padding: 12px;
@@ -11585,7 +11521,7 @@ svg{
   border: 1px solid rgba(124, 147, 183, 0.32);
   background: linear-gradient(180deg, #0f1f3b, #0a1629);
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   overflow: hidden;
 }
 
@@ -12126,9 +12062,7 @@ svg{
 }
 
 @media (max-width: 860px){
-  .planner-toolbar{
-    top: 6px;
-  }
+
   .planner-toolbar-actions{
     flex-basis: 100%;
     justify-content: flex-start;
@@ -12136,13 +12070,9 @@ svg{
   .planner-toolbar-actions .planner-time-badge{
     margin-right: 0;
   }
-  .planner-track-switch{
-    flex-direction: column;
-  }
+
   .planner-track-btn{
-    width: 100%;
     text-align: left;
-    min-height: 50px;
   }
   .planner-sheet-header{
     grid-template-columns: 1fr;
@@ -12151,29 +12081,16 @@ svg{
   .planner-alt-grid{
     grid-template-columns: 1fr;
   }
-  .planner-meta-boxes{
-    grid-template-columns: 1fr;
-  }
-  .planner-meta-boxes label{
-    min-height: 0;
-  }
-  .planner-table{
-    min-width: 0;
-  }
+
+
+
   .planner-table th,
   .planner-table td{
     padding: 8px 7px;
   }
-  .planner-time-cell{
-    width: 84px;
-  }
-  .planner-total-time-editor{
-    grid-template-columns: 40px minmax(84px, 1fr) 40px;
-    width: 100%;
-  }
-  .planner-row-controls{
-    flex-direction: column;
-  }
+
+
+
   .planner-library-form{
     grid-template-columns: 1fr;
   }
@@ -12216,9 +12133,7 @@ svg{
   .coach-planner-card{
     overflow-x: hidden;
   }
-  .planner-toolbar{
-    overflow-x: hidden;
-  }
+
   .planner-toolbar-actions{
     width: 100%;
     min-width: 0;
@@ -12236,80 +12151,28 @@ svg{
   .planner-sheet{
     padding: 10px;
   }
-  .planner-table-wrap{
-    overflow-x: visible;
-  }
+
   .planner-table{
-    min-width: 0;
-    width: 100%;
     table-layout: fixed;
   }
-  .planner-table thead{
-    display: none;
-  }
-  .planner-table tbody{
-    display: grid;
-    gap: 10px;
-  }
-  .planner-table tbody tr{
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 8px;
-    border: 1px solid rgba(104, 132, 177, 0.28);
-    border-radius: 12px;
-    padding: 10px;
-    background: rgba(7, 18, 33, 0.82);
-  }
-  .planner-table tbody td{
-    display: block;
-    border: 0 !important;
-    padding: 0 !important;
-    word-break: break-word;
-  }
-  .planner-table tbody td:first-child::before{
-    content: "ACTIVITY";
-    display: block;
-    font-size: 0.7rem;
-    letter-spacing: 0.05em;
-    color: #9cb3d6;
-    font-weight: 700;
-    margin-bottom: 6px;
-  }
-  .planner-time-cell{
-    width: 100%;
-    display: grid;
-    gap: 6px;
-  }
-  .planner-time-cell::before{
-    content: "TIME";
-    font-size: 0.7rem;
-    letter-spacing: 0.05em;
-    color: #9cb3d6;
-    font-weight: 700;
-    display: block;
-  }
+
+
+
+
+
+
+
   .planner-time-cell input{
-    min-height: 46px;
     font-size: 1rem;
-    max-width: 150px;
-    width: 100%;
     justify-self: end;
   }
   .planner-category-title{
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 8px;
     margin-bottom: 8px;
   }
   .planner-section-move-btns{
     align-self: stretch;
   }
   .planner-row-category-input{
-    position: relative;
-    z-index: 5;
-    width: 100%;
-    min-width: 0;
     line-height: 1.2;
     pointer-events: auto;
     -webkit-user-select: text;
@@ -12317,35 +12180,13 @@ svg{
     touch-action: manipulation;
   }
   .planner-row-controls{
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 44px;
-    gap: 6px;
     margin-bottom: 8px;
   }
-  .planner-row-controls select{
-    width: 100%;
-    min-width: 0;
-  }
-  .planner-row-controls .planner-add-manual-btn{
-    width: 44px;
-    min-width: 44px;
-    min-height: 44px;
-    justify-self: end;
-  }
-  .planner-items-list{
-    padding-left: 14px;
-    gap: 6px;
-  }
-  .planner-items-list li{
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) 40px;
-    align-items: flex-start;
-  }
+
+
+
+
   .planner-items-list textarea{
-    position: relative;
-    z-index: 5;
-    width: 100%;
-    min-width: 0;
     pointer-events: auto;
     -webkit-user-select: text;
     user-select: text;
@@ -12357,10 +12198,7 @@ svg{
     min-height: 40px;
     justify-self: end;
   }
-  .planner-total-time-editor{
-    grid-template-columns: 34px minmax(0, 1fr) 34px;
-    gap: 6px;
-  }
+
   .planner-total-time-editor button{
     min-height: 46px;
     font-size: 1rem;
@@ -12383,15 +12221,7 @@ body.viewport-mobile button{
   font-size: 16px;
 }
 
-body.viewport-mobile .planner-row-category-input,
-body.viewport-mobile .planner-items-list textarea{
-  position: relative;
-  z-index: 5;
-  pointer-events: auto !important;
-  -webkit-user-select: text !important;
-  user-select: text !important;
-  touch-action: manipulation;
-}
+
 
 body.viewport-mobile .app{
   padding-top: calc(12px + var(--safe-top));
@@ -13016,7 +12846,7 @@ body.viewport-mobile .app{
   position: fixed;
   right: max(12px, calc(env(safe-area-inset-right) + 10px));
   bottom: max(12px, calc(env(safe-area-inset-bottom) + 10px));
-  z-index: 1700;
+  z-index: 5;
   pointer-events: none;
 }
 
@@ -13686,192 +13516,63 @@ textarea::placeholder{
   .profile-reminder-prompt-actions button { width: 100%; }
 }
 
-/* WPL planner responsive layout: keep the exercise editor wide and put
-   optional details on their own row instead of competing with the name. */
+
+/* WPL layout contract: one owner for wrestling editor geometry and layers.
+   Screen geometry is intentionally separate from printable/PDF styles. */
 @media screen {
-  #coachPlannerApp .planner-sheet,
-  #coachPlannerApp .planner-table-wrap,
-  #coachPlannerApp .planner-meta-boxes,
-  #coachPlannerApp .planner-table td,
-  #coachPlannerApp .planner-table th {
-    min-width: 0;
-    box-sizing: border-box;
-  }
-  #coachPlannerApp .planner-table {
-    width: 100%;
-    min-width: 0;
-    table-layout: fixed;
-  }
-  #coachPlannerApp .planner-table thead th:last-child,
-  #coachPlannerApp .planner-table .planner-time-cell {
-    width: 108px;
-  }
-  #coachPlannerApp .planner-time-cell input {
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    min-height: 42px;
-    font-size: 1rem;
-  }
-  #coachPlannerApp .planner-category-title,
-  #coachPlannerApp .planner-row-controls {
-    display: grid;
-    min-width: 0;
-    width: 100%;
-    box-sizing: border-box;
-    gap: 6px;
-    align-items: center;
-  }
-  #coachPlannerApp .planner-category-title {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-  #coachPlannerApp .planner-row-controls {
-    grid-template-columns: minmax(0, 1fr) 38px;
-  }
-  #coachPlannerApp .planner-row-category-input,
-  #coachPlannerApp .planner-row-controls select {
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-  }
-  #coachPlannerApp .planner-items-list {
-    min-width: 0;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 0;
-    margin: 0;
-    list-style: none;
-    gap: 12px;
-  }
-  #coachPlannerApp .planner-items-list > li {
-    display: grid;
-    grid-template-columns: 24px minmax(0, 1fr) 38px;
-    grid-template-rows: auto auto;
-    gap: 4px 8px;
-    align-items: start;
-    min-width: 0;
-    width: 100%;
-    box-sizing: border-box;
-  }
-  #coachPlannerApp .planner-items-list > li > .planner-item-move-btns {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  #coachPlannerApp .planner-items-list > li > textarea[data-action="item-input"] {
-    grid-column: 2;
-    grid-row: 1;
-    display: block;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    min-height: 40px;
-    box-sizing: border-box;
-    padding: 8px;
-    font-size: 0.92rem;
-    line-height: 1.45;
-    white-space: pre-wrap;
-    overflow-wrap: break-word;
-    word-break: normal;
-  }
-  #coachPlannerApp .planner-items-list > li > .planner-remove-item-btn {
-    grid-column: 3;
-    grid-row: 1;
-    width: 38px;
-    min-width: 38px;
-  }
-  #coachPlannerApp .planner-items-list > li > .planner-exercise-details {
-    grid-column: 2 / -1 !important;
-    grid-row: 2;
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    margin: 0 !important;
-    padding: 3px 0;
-  }
-  #coachPlannerApp .planner-exercise-details summary {
-    cursor: pointer;
-    font-size: 0.85rem;
-    line-height: 1.4;
-    color: #b7c9e3;
-  }
-  #coachPlannerApp .planner-exercise-details input,
-  #coachPlannerApp .planner-exercise-details textarea {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-  }
-  #coachPlannerApp .planner-exercise-details textarea {
-    min-height: 64px;
-    resize: vertical;
-    overflow: auto;
-    line-height: 1.4;
-  }
-  #coachPlannerApp .planner-total-time-editor {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  #coachPlannerApp .planner-meta-boxes select,
-  #coachPlannerApp .planner-meta-boxes input {
-    box-sizing: border-box;
-    min-width: 0;
-    max-width: 100%;
-    width: 100%;
-  }
+  #coachPlannerApp { min-width:0; box-sizing:border-box; overflow:visible; backdrop-filter:none; -webkit-backdrop-filter:none; }
+  #coachPlannerApp .planner-toolbar { position:static; display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; overflow:visible; z-index:auto; }
+  #coachPlannerApp .planner-track-switch { display:flex; position:static; gap:8px; flex-wrap:wrap; z-index:auto; }
+  #coachPlannerApp .planner-track-btn { position:static; z-index:auto; }
+  #coachPlannerApp .planner-sheet, #coachPlannerApp .planner-sheet-header, #coachPlannerApp .planner-meta-boxes, #coachPlannerApp .planner-table-wrap { width:100%; min-width:0; box-sizing:border-box; }
+  #coachPlannerApp .planner-meta-boxes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr)); gap:10px; align-items:stretch; }
+  #coachPlannerApp .planner-meta-boxes label { display:grid; align-content:start; min-width:0; min-height:0; box-sizing:border-box; }
+  #coachPlannerApp .planner-meta-boxes select, #coachPlannerApp .planner-meta-boxes input { box-sizing:border-box; min-width:0; max-width:100%; width:100%; }
+  #coachPlannerApp .planner-total-time-editor { display:grid; grid-template-columns:minmax(0,1fr); width:100%; min-width:0; }
+  #coachPlannerApp .planner-table-wrap { overflow:visible; }
+  #coachPlannerApp .planner-table { width:100%; min-width:0; table-layout:fixed; border-collapse:collapse; }
+  #coachPlannerApp .planner-table td, #coachPlannerApp .planner-table th { min-width:0; box-sizing:border-box; vertical-align:top; }
+  #coachPlannerApp .planner-table thead th:last-child, #coachPlannerApp .planner-time-cell { width:108px; }
+  #coachPlannerApp .planner-time-cell input { width:100%; min-width:0; max-width:100%; min-height:42px; font-size:1rem; box-sizing:border-box; }
+  #coachPlannerApp .planner-category-title, #coachPlannerApp .planner-row-controls { display:grid; min-width:0; width:100%; gap:6px; align-items:center; box-sizing:border-box; }
+  #coachPlannerApp .planner-category-title { grid-template-columns:auto minmax(0,1fr) auto; }
+  #coachPlannerApp .planner-row-controls { grid-template-columns:minmax(0,1fr) 38px; }
+  #coachPlannerApp .planner-row-category-input, #coachPlannerApp .planner-row-controls select { position:static; z-index:auto; width:100%; min-width:0; max-width:100%; min-height:36px; box-sizing:border-box; }
+  #coachPlannerApp .planner-items-list { display:grid; gap:10px; list-style:none; margin:0; padding:0; width:100%; min-width:0; box-sizing:border-box; }
+  #coachPlannerApp .planner-items-list > li { display:grid; grid-template-columns:24px minmax(0,1fr) 38px; align-items:start; gap:6px; width:100%; min-width:0; box-sizing:border-box; }
+  #coachPlannerApp .planner-exercise-editor { display:grid; grid-template-columns:minmax(0,1fr); gap:4px; min-width:0; width:100%; }
+  #coachPlannerApp .planner-items-list textarea { display:block; position:static; z-index:auto; width:100%; min-width:0; max-width:100%; box-sizing:border-box; padding:8px; min-height:40px; line-height:1.45; font-size:.92rem; white-space:pre-wrap; overflow-wrap:break-word; word-break:normal; overflow:auto; resize:vertical; }
+  #coachPlannerApp .planner-items-list textarea[data-action="item-input"] { max-height:240px; resize:none; }
+  #coachPlannerApp .planner-exercise-details { width:100%; min-width:0; box-sizing:border-box; margin:0; padding:3px 0; }
+  #coachPlannerApp .planner-exercise-details summary { cursor:pointer; font-size:.85rem; color:#b7c9e3; line-height:1.4; }
+  #coachPlannerApp .planner-exercise-details label { display:grid; gap:4px; margin:6px 0; min-width:0; }
+  #coachPlannerApp .planner-exercise-details input, #coachPlannerApp .planner-exercise-details textarea { width:100%; min-width:0; max-width:100%; box-sizing:border-box; }
+  #coachPlannerApp .planner-exercise-details textarea { min-height:64px; }
+  #coachPlannerApp .planner-remove-item-btn { width:38px; min-width:38px; }
+  #coachPlannerApp .planner-library-group input[type="text"] { position:static; z-index:auto; min-width:0; box-sizing:border-box; }
+  #coachPlannerApp .planner-modal { z-index:1100; box-sizing:border-box; overflow:auto; }
+  #coachPlannerApp .planner-modal-backdrop { position:fixed; inset:0; z-index:0; }
+  #coachPlannerApp .planner-modal-card { position:relative; z-index:1; grid-template-rows:auto minmax(0,1fr) auto; max-height:calc(100dvh - 40px); }
+  #coachPlannerApp .planner-modal-body { min-height:0; min-width:0; overflow:auto; }
+  #coachPlannerApp .planner-modal-card > header, #coachPlannerApp .planner-modal-card > footer { flex-wrap:wrap; }
+  body:has(#panel-plans:not(.hidden) #coachPlannerApp) .global-uwc-corner-mark { display:none; }
+  body:has(.planner-modal:not(.hidden)) .global-uwc-corner-mark { display:none; }
   @supports (field-sizing: content) {
-    #coachPlannerApp .planner-items-list > li > textarea[data-action="item-input"] {
-      field-sizing: content;
-      height: auto !important;
-    }
+    #coachPlannerApp .planner-items-list textarea[data-action="item-input"] { field-sizing:content; height:auto; }
   }
 }
-@media screen and (max-width: 640px) {
-  #coachPlannerApp .planner-table-wrap { overflow-x: visible; }
-  #coachPlannerApp .planner-table,
-  #coachPlannerApp .planner-table tbody { display: block; width: 100%; }
-  #coachPlannerApp .planner-table thead { display: none; }
-  #coachPlannerApp .planner-table tbody tr {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-    padding: 10px;
-    margin-bottom: 10px;
-    border: 1px solid rgba(104, 132, 177, 0.28);
-    border-radius: 12px;
-    box-sizing: border-box;
-  }
-  #coachPlannerApp .planner-table tbody td {
-    display: block;
-    padding: 0 !important;
-    border: 0 !important;
-    width: 100%;
-  }
-  #coachPlannerApp .planner-table .planner-time-cell {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  #coachPlannerApp .planner-time-cell::before {
-    content: "MIN";
-    font-size: .75rem;
-    font-weight: 700;
-  }
-  #coachPlannerApp .planner-time-cell input { width: 90px; }
-  #coachPlannerApp .planner-items-list > li {
-    grid-template-columns: 24px minmax(0, 1fr) 38px;
-    column-gap: 6px;
-  }
-  #coachPlannerApp .planner-meta-boxes {
-    grid-template-columns: minmax(0, 1fr);
-  }
+@media screen and (max-width: 760px) {
+  #coachPlannerApp .planner-sheet-header { grid-template-columns:minmax(0,1fr); }
+  #coachPlannerApp .planner-table, #coachPlannerApp .planner-table tbody { display:block; width:100%; }
+  #coachPlannerApp .planner-table thead { display:none; }
+  #coachPlannerApp .planner-table tbody tr { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; padding:10px; margin-bottom:10px; border:1px solid rgba(104,132,177,.28); border-radius:12px; box-sizing:border-box; }
+  #coachPlannerApp .planner-table tbody td { display:block; padding:0; border:0; width:100%; }
+  #coachPlannerApp .planner-table .planner-time-cell { display:flex; width:100%; align-items:center; justify-content:space-between; gap:8px; }
+  #coachPlannerApp .planner-time-cell::before { content:"MIN"; font-size:.75rem; font-weight:700; }
+  #coachPlannerApp .planner-time-cell input { width:90px; }
+  #coachPlannerApp .planner-items-list textarea, #coachPlannerApp .planner-row-category-input, #coachPlannerApp .planner-row-controls select { font-size:16px; }
 }
 @media print {
-  #coachPlannerApp .planner-exercise-details,
-  #coachPlannerApp #plannerLanguageSelect,
-  #coachPlannerApp #plannerLanguageLabel { display: none !important; }
+  #coachPlannerApp .planner-exercise-details, #coachPlannerApp #plannerLanguageSelect, #coachPlannerApp #plannerLanguageLabel { display:none !important; }
+  #coachPlannerApp .planner-exercise-editor { display:block; }
 }

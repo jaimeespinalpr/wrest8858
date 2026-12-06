@@ -5119,7 +5119,6 @@
   }
 
   function renderTrackPanels() {
-    clearBlockingPlannerOverlays();
     const previousTrack = normalizeTrack(state.lastRenderedTrack || state.activeTrack);
     const activeTrack = normalizeTrack(state.activeTrack);
     state.activeTrack = activeTrack;
@@ -5159,7 +5158,9 @@
     const changed = nextTrack !== normalizeTrack(state.activeTrack);
     state.activeTrack = nextTrack;
     if (changed || state.lastRenderedTrack !== nextTrack) {
+      if (changed) clearBlockingPlannerOverlays();
       renderTrackPanels();
+      requestAnimationFrame(autoResizeAllTextareas);
     }
     if (focus) {
       focusPlannerWindow(root, { smooth: true });
@@ -10294,8 +10295,14 @@
     const controls = Array.from(root.querySelectorAll("input, select, textarea, button"));
     controls.forEach((control) => {
       const keepEnabled = !readOnly || control.matches("[data-planner-track], [data-lifting-tab]");
-      control.disabled = !keepEnabled;
-      control.setAttribute("aria-disabled", keepEnabled ? "false" : "true");
+      if (!keepEnabled && !control.disabled) {
+        control.disabled = true;
+        control.dataset.plannerAccessDisabled = "1";
+      } else if (keepEnabled && control.dataset.plannerAccessDisabled === "1") {
+        control.disabled = false;
+        delete control.dataset.plannerAccessDisabled;
+      }
+      control.setAttribute("aria-disabled", control.disabled ? "true" : "false");
     });
 
     if (readOnly) {
@@ -11243,11 +11250,15 @@
     }
   }
 
+  function resizePlannerTextarea(textarea) {
+    if (!textarea || !textarea.getClientRects().length || textarea.clientWidth < 24) return;
+    textarea.style.height = "";
+    if (window.CSS?.supports?.("field-sizing", "content")) return;
+    textarea.style.height = "auto";
+    textarea.style.height = Math.min(240, Math.max(40, textarea.scrollHeight)) + "px";
+  }
   function autoResizeAllTextareas() {
-    root.querySelectorAll("textarea[data-action='item-input']").forEach((textarea) => {
-      textarea.style.height = "auto";
-      textarea.style.height = `${textarea.scrollHeight}px`;
-    });
+    root.querySelectorAll("textarea[data-action='item-input']").forEach(resizePlannerTextarea);
   }
 
   function escapePlannerSelectorValue(value) {
@@ -11300,8 +11311,7 @@
         }
       }
       if (target instanceof HTMLTextAreaElement) {
-        target.style.height = "auto";
-        target.style.height = `${target.scrollHeight}px`;
+        resizePlannerTextarea(target);
       }
     };
     if (typeof window.requestAnimationFrame === "function") {
@@ -11494,6 +11504,7 @@
                 <button type="button" class="ghost planner-move-btn" data-action="move-item-up" data-category="${category.id}" data-item-id="${item.id}" ${isFirst ? "disabled" : ""} title="Move up">▲</button>
                 <button type="button" class="ghost planner-move-btn" data-action="move-item-down" data-category="${category.id}" data-item-id="${item.id}" ${isLast ? "disabled" : ""} title="Move down">▼</button>
               </div>
+              <div class="planner-exercise-editor">
               <textarea
                 class="wtp-notes"
                 name="notes"
@@ -11503,12 +11514,13 @@
                 rows="1"
                 placeholder="${escapeHtml(typeDrillPlaceholder)}"
               >${escapeHtml(item.name)}</textarea>
-              <details class="planner-exercise-details" style="grid-column:1/-1; width:100%; margin:3px 0;">
+              <details class="planner-exercise-details">
                 <summary>${escapeHtml(tr({ en: "Details", es: "Detalles" }))}${item.minutes ? ` · ${item.minutes} min` : ""}</summary>
                 <label style="display:block;margin:6px 0;">${escapeHtml(tr({ en: "Exercise minutes (optional)", es: "Minutos del ejercicio (opcional)" }))}<input type="number" min="0" step="1" data-action="exercise-minutes" data-category="${category.id}" data-item-id="${item.id}" value="${escapeHtml(String(item.minutes || ""))}"></label>
                 <textarea rows="2" data-action="exercise-details" data-category="${category.id}" data-item-id="${item.id}" placeholder="${escapeHtml(tr({ en: "Coaching details", es: "Detalles técnicos" }))}">${escapeHtml(item.notes || "")}</textarea>
               </details>
               <div class="planner-item-print-text">${escapeHtml(item.name || "-")}</div>
+              </div>
               <button type="button" class="ghost planner-remove-item-btn" data-action="remove-item" data-category="${category.id}" data-item-id="${item.id}" aria-label="${escapeHtml(deleteLabel)}">-</button>
             </li>
           `;
@@ -11562,7 +11574,7 @@
     }).join("");
 
     els.rows.innerHTML = rowsHtml;
-    autoResizeAllTextareas();
+    requestAnimationFrame(autoResizeAllTextareas);
 
     if (restorePlannerRowsEditSnapshot(activeSnapshot)) {
       state.pendingFocus = null;
@@ -11696,7 +11708,6 @@
   function render() {
     syncCategoryNamesForLanguage();
     applyPlannerLanguageToStaticDom();
-    clearBlockingPlannerOverlays();
     if (els.dateInput) els.dateInput.value = state.docInfo.date || "";
     if (els.totalTimeInput) els.totalTimeInput.value = state.docInfo.totalTime || "90";
     updatePrintMetaValues();
@@ -11945,8 +11956,7 @@
       const itemId = target.dataset.itemId;
       if (!categoryId || !itemId) return;
       updateScheduleItem(categoryId, itemId, target.value);
-      target.style.height = "auto";
-      target.style.height = `${target.scrollHeight}px`;
+      resizePlannerTextarea(target);
       return;
     }
 
@@ -12114,31 +12124,11 @@
     deferredPlannerWork.set(tag, job);
   }
 
-  function isPlannerTextEditTarget(target) {
-    return target instanceof HTMLElement && Boolean(target.closest([
-      "input[data-action='edit-category-name']",
-      "textarea[data-action='item-input']",
-      "input[data-action='library-draft-input']",
-      "input[data-action='edit-library-item']"
-    ].join(",")));
-  }
-
-  function protectPlannerTextFocus(event) {
-    const input = isPlannerTextEditTarget(event.target) ? event.target.closest("input, textarea") : null;
-    if (!input) return;
-    if (event.type === "keydown" || event.type === "touchstart") return;
-    window.setTimeout(() => {
-      if (input.isConnected && document.activeElement !== input) {
-        input.focus();
-      }
-    }, 0);
-  }
-
   function focusPlannerFieldFromContainer(event) {
     if (state.readOnly) return;
     const target = event.target;
     if (!(target instanceof HTMLElement)) return;
-    if (target.closest("button, select, input, textarea")) return;
+    if (target.closest("button, select, input, textarea, details, summary, label, a")) return;
     const categoryTitle = target.closest(".planner-category-title");
     const categoryInput = categoryTitle?.querySelector("input[data-action='edit-category-name']");
     if (categoryInput instanceof HTMLInputElement) {
@@ -12159,9 +12149,23 @@
   }
 
   function bindStaticEvents() {
-    ["pointerdown", "mousedown", "touchstart", "click", "keydown"].forEach((eventName) => {
-      document.addEventListener(eventName, protectPlannerTextFocus, true);
-    });
+    // Native focus is authoritative; avoid delayed refocus stealing clicks.
+    let resizeFrame = 0;
+    const scheduleResize = () => {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(autoResizeAllTextareas);
+    };
+    window.addEventListener("resize", scheduleResize, { passive: true });
+    if (typeof ResizeObserver === "function" && els.rows) {
+      let lastWidth = -1;
+      const observer = new ResizeObserver(entries => {
+        const width = Math.round(entries[0]?.contentRect.width || 0);
+        if (width === lastWidth || width <= 0) return;
+        lastWidth = width;
+        scheduleResize();
+      });
+      observer.observe(els.rows);
+    }
     document.addEventListener("visibilitychange", handlePlannerResume);
     window.addEventListener("focus", handlePlannerResume);
     root.addEventListener("click", focusPlannerFieldFromContainer, true);
