@@ -6070,6 +6070,7 @@
         })
       : "";
     const shouldRevealSequence = session.roundPhase === "show" && !session.instructionVisible;
+    const canAnswer = session.roundPhase === "answer" && !session.showingSequence;
     const sequenceHtml = (
       shouldRevealSequence
         ? (session.sequence || []).map((name, index) => {
@@ -6119,7 +6120,7 @@
       </div>
       ${wrongFeedback}
       <div class="planner-mental-seq">${sequenceHtml || `<span class="small muted">${escapeHtml(tr({ en: "Preparing sequence...", es: "Preparando secuencia..." }))}</span>`}</div>
-      <div class="planner-mental-color-grid">${colorButtons}</div>
+      ${canAnswer ? `<div class="planner-mental-color-grid">${colorButtons}</div>` : ""}
       <div class="planner-mental-chip"><span>${escapeHtml(tr({ en: "Current input", es: "Entrada actual" }))}</span><strong>${escapeHtml((session.input || []).map((value) => getMentalColorLabel(value)).join(" • ") || tr({ en: "Waiting...", es: "Esperando..." }))}</strong></div>
     `;
     const sidebar = `
