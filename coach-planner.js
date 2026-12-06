@@ -3043,62 +3043,62 @@
     [MENTAL_GAME_KEYS.GO_NO_GO]: {
       title: "Go / No-Go",
       titleEs: "Go / No-Go",
-      subtitle: "Reflejos + control de impulsos",
+      subtitle: "Reflexes and impulse control",
       subtitleEs: "Reflejos + control de impulsos",
       ruleBrief: "Tap GREEN only. Ignore RED.",
       ruleBriefEs: "Toca solo VERDE. Ignora ROJO.",
       duration: 30,
       gradient: "linear-gradient(135deg, rgba(16, 185, 129, 0.95), rgba(20, 184, 166, 0.92))",
-      cue: "Tap GREEN. Do not tap RED.",
-      cueEs: "Toca VERDE. No toques ROJO."
+      cue: "When the circle turns green, tap it right away. When it turns red, hold still. Stay focused and in control.",
+      cueEs: "Cuando el círculo se ponga verde, tócalo de inmediato. Si se pone rojo, espera. Mantén la concentración."
     },
     [MENTAL_GAME_KEYS.MEMORY]: {
       title: "Memory Sequence",
       titleEs: "Secuencia de Memoria",
-      subtitle: "Memoria de trabajo y enfoque",
+      subtitle: "Working memory and focus",
       subtitleEs: "Memoria de trabajo y enfoque",
       ruleBrief: "Watch the sequence, then repeat in exact order.",
       ruleBriefEs: "Mira la secuencia y repitela en el mismo orden.",
       duration: 60,
       gradient: "linear-gradient(135deg, rgba(139, 92, 246, 0.95), rgba(217, 70, 239, 0.92))",
-      cue: "Memorize, then repeat in order.",
-      cueEs: "Memoriza y luego repite en orden."
+      cue: "Watch the colors carefully. When they disappear, tap them in the same order. Trust your memory.",
+      cueEs: "Observa los colores. Cuando desaparezcan, tócalos en el mismo orden. Confía en tu memoria."
     },
     [MENTAL_GAME_KEYS.DECISION]: {
       title: "Quick Decision",
       titleEs: "Decision Rapida",
-      subtitle: "Decisiones tacticas bajo presion",
+      subtitle: "Tactical decisions under pressure",
       subtitleEs: "Decisiones tacticas bajo presion",
       ruleBrief: "Read fast and choose the best tactical option.",
       ruleBriefEs: "Lee rapido y elige la mejor opcion tactica.",
       duration: 45,
       gradient: "linear-gradient(135deg, rgba(245, 158, 11, 0.95), rgba(249, 115, 22, 0.92))",
-      cue: "Choose the best option quickly.",
-      cueEs: "Elige la mejor opcion con rapidez."
+      cue: "Read the wrestling situation and choose the smartest tactical response. Think fast, but stay composed.",
+      cueEs: "Lee la situación de lucha y elige la mejor respuesta táctica. Decide rápido, pero mantén la calma."
     },
     [MENTAL_GAME_KEYS.SCORE]: {
       title: "Score Awareness",
       titleEs: "Lectura de Puntuacion",
-      subtitle: "Lectura de score en tiempo real",
+      subtitle: "Real-time score awareness",
       subtitleEs: "Lectura de score en tiempo real",
       ruleBrief: "Track each scoring action and identify who leads.",
       ruleBriefEs: "Sigue cada accion de puntuacion e identifica quien va ganando.",
       duration: 45,
       gradient: "linear-gradient(135deg, rgba(14, 165, 233, 0.95), rgba(59, 130, 246, 0.92))",
-      cue: "Track every point sequence.",
-      cueEs: "Sigue cada secuencia de puntos."
+      cue: "Keep track of the points for both wrestlers. At the end, identify who is winning.",
+      cueEs: "Lleva la cuenta de los puntos de ambos luchadores. Al final, identifica quién va ganando."
     },
     [MENTAL_GAME_KEYS.SWITCH]: {
       title: "Rule Switch",
       titleEs: "Cambio de Regla",
-      subtitle: "Adaptacion mental instantanea",
+      subtitle: "Rapid mental adaptation",
       subtitleEs: "Adaptacion mental instantanea",
       ruleBrief: "Follow the active rule and adapt on every switch.",
       ruleBriefEs: "Sigue la regla activa y adaptate en cada cambio.",
       duration: 40,
       gradient: "linear-gradient(135deg, rgba(244, 63, 94, 0.95), rgba(236, 72, 153, 0.92))",
-      cue: "Read the rule before tapping.",
-      cueEs: "Lee la regla antes de tocar."
+      cue: "Read the active rule, then choose the correct number. Be ready to adapt when the rule changes.",
+      cueEs: "Lee la regla activa y elige el número correcto. Prepárate para adaptarte cuando cambie."
     }
   };
   const GLOBAL_MENTAL_LEADERBOARD_LIMIT = 10;
@@ -5609,73 +5609,71 @@
     );
   }
 
-  const MENTAL_NARRATION_VOICE_HINTS = {
-    en: ["aria", "jenny", "samantha", "allison", "ava", "emma", "guy", "davis", "david", "alex", "google us english", "google uk english"],
-    es: ["helena", "elvira", "paulina", "monica", "marta", "sabina", "google español", "google spanish"],
-    any: ["microsoft", "google", "premium", "neural", "natural"]
-  };
-  const MENTAL_NARRATION_AVOID_TOKENS = ["whisper", "novelty", "child", "kid", "junior", "robot"];
-
-  function scoreMentalNarrationVoice(voice, langPrefix = "en") {
-    if (!voice) return -1;
-    const name = String(voice.name || "").toLowerCase();
-    const lang = String(voice.lang || "").toLowerCase();
-    let score = 0;
-    if (lang.startsWith(langPrefix)) score += 120;
-    if (langPrefix === "es" && lang.startsWith("es")) score += 30;
-    if (langPrefix === "en" && lang.startsWith("en")) score += 30;
-    if (voice.localService === true) score += 12;
-    if (voice.default === true) score += 8;
-    if (MENTAL_NARRATION_VOICE_HINTS.any.some((token) => name.includes(token))) score += 24;
-    const hints = langPrefix === "es" ? MENTAL_NARRATION_VOICE_HINTS.es : MENTAL_NARRATION_VOICE_HINTS.en;
-    hints.forEach((token, index) => {
-      if (name.includes(token)) score += 70 - (index * 2);
-    });
-    if (MENTAL_NARRATION_AVOID_TOKENS.some((token) => name.includes(token))) score -= 80;
+  // Use the best installed/online voice in the selected language, with a local override.
+  const MENTAL_VOICE_PREF_KEY = "wpl_mental_voice_preference_v2";
+  let mentalUtterance = null;
+  function mentalVoiceLocale() { return getPlannerLang() === "es" ? "es-US" : "en-US"; }
+  function mentalVoiceScore(voice, locale = mentalVoiceLocale()) {
+    const name = String(voice?.name || "").toLowerCase();
+    const lang = String(voice?.lang || "").toLowerCase();
+    if (lang.split("-")[0] !== locale.slice(0,2).toLowerCase()) return -Infinity;
+    let score = lang === locale.toLowerCase() ? 24 : 0;
+    if (/neural|natural|studio|hd voice|generative/.test(name)) score += 180;
+    if (/premium|enhanced|high quality|siri/.test(name)) score += 130;
+    if (/google|microsoft online/.test(name)) score += 65;
+    if (/ava|allison|samantha|jenny|aria|emma|elvira|paulina|monica|mónica|dalia|paloma/.test(name)) score += 18;
+    if (/whisper|novelty|child|junior|robot|compact|espeak|festival/.test(name)) score -= 180;
+    if (voice.default) score += 4;
     return score;
   }
-
+  function getMentalNarrationVoices() {
+    if (!supportsMentalNarration()) return [];
+    const locale = mentalVoiceLocale();
+    return Array.from(window.speechSynthesis.getVoices?.() || [])
+      .filter(v => Number.isFinite(mentalVoiceScore(v, locale)))
+      .sort((a,b) => mentalVoiceScore(b,locale)-mentalVoiceScore(a,locale));
+  }
+  function mentalVoicePreference() {
+    return String((readJson(MENTAL_VOICE_PREF_KEY, {}) || {})[getPlannerLang()] || "");
+  }
+  function setMentalVoicePreference(uri) {
+    writeJson(MENTAL_VOICE_PREF_KEY, {...(readJson(MENTAL_VOICE_PREF_KEY,{}) || {}), [getPlannerLang()]:String(uri || "")});
+  }
   function getMentalNarrationVoice() {
-    if (!supportsMentalNarration()) return null;
-    const synth = window.speechSynthesis;
-    const voices = typeof synth.getVoices === "function" ? synth.getVoices() : [];
-    if (!Array.isArray(voices) || !voices.length) return null;
-    const langPrefix = getPlannerLang() === "es" ? "es" : "en";
-    const sorted = [...voices].sort((left, right) => (
-      scoreMentalNarrationVoice(right, langPrefix) - scoreMentalNarrationVoice(left, langPrefix)
-    ));
-    return sorted[0] || null;
+    const voices = getMentalNarrationVoices();
+    return voices.find(v => v.voiceURI === mentalVoicePreference()) || voices[0] || null;
   }
-
   function stopMentalNarration() {
+    mentalUtterance = null;
     if (!supportsMentalNarration()) return;
-    try {
-      window.speechSynthesis.cancel();
-    } catch {
-      // Speech cancellation is optional.
-    }
+    try { window.speechSynthesis.cancel(); } catch {}
   }
-
   function speakMentalNarration(text, { interrupt = true } = {}) {
     const script = String(text || "").replace(/\s+/g, " ").trim();
     if (!script || state.mentalAudioMuted || !supportsMentalNarration()) return;
     try {
       if (interrupt) stopMentalNarration();
-      const utterance = new SpeechSynthesisUtterance(script);
+      const utterance = new window.SpeechSynthesisUtterance(script);
       const voice = getMentalNarrationVoice();
       if (voice) utterance.voice = voice;
-      if (voice?.lang) {
-        utterance.lang = voice.lang;
-      } else {
-        utterance.lang = getPlannerLang() === "es" ? "es-ES" : "en-US";
-      }
-      utterance.rate = 0.9;
-      utterance.pitch = 0.9;
-      utterance.volume = 1;
+      utterance.lang = voice?.lang || mentalVoiceLocale();
+      utterance.rate = 1;
+      utterance.pitch = 1;
+      utterance.volume = 0.95;
+      mentalUtterance = utterance;
+      utterance.onend = utterance.onerror = () => {
+        if (mentalUtterance === utterance) mentalUtterance = null;
+      };
       window.speechSynthesis.speak(utterance);
-    } catch {
-      // Narration is optional.
-    }
+    } catch {}
+  }
+  function renderMentalVoiceOptions() {
+    const preferred = mentalVoicePreference();
+    return `<label class="small">${escapeHtml(tr({en:"Narrator voice",es:"Voz del narrador"}))}
+      <select data-action="mental-voice-select" style="width:100%;max-width:100%;margin-top:6px">
+        <option value="">${escapeHtml(tr({en:"Automatic · best available",es:"Automática · mejor disponible"}))}</option>
+        ${getMentalNarrationVoices().map(v => `<option value="${escapeHtml(v.voiceURI)}" ${preferred===v.voiceURI?"selected":""}>${escapeHtml(v.name+" ("+v.lang+")")}</option>`).join("")}
+      </select></label>`;
   }
 
   function setMentalAudioMuted(nextValue) {
@@ -5751,7 +5749,7 @@
     return {
       id: makeId(),
       gameKey,
-      phase: "countdown",
+      phase: "instructions",
       countdown: 3,
       timeLeft: MENTAL_GAME_META[gameKey]?.duration || 30
     };
@@ -5961,6 +5959,20 @@
         </div>
       </div>
     `;
+  }
+
+  function renderMentalInstructions(meta) {
+    return `<section class="planner-mental-card">
+      <h4>${escapeHtml(meta.title)}</h4>
+      <p>${escapeHtml(meta.cue)}</p>
+      ${supportsMentalNarration() ? renderMentalVoiceOptions() : ""}
+      <div class="planner-mental-actions">
+        ${supportsMentalNarration() ? `<button type="button" class="ghost" data-action="mental-repeat-instructions">${escapeHtml(tr({en:"Listen to instructions",es:"Escuchar instrucciones"}))}</button>` : ""}
+        <button type="button" class="ghost" data-action="mental-toggle-audio">${escapeHtml(getMentalAudioToggleLabel())}</button>
+        <button type="button" class="primary" data-action="mental-start-round">${escapeHtml(tr({en:"I'm ready · Start",es:"Estoy listo · Comenzar"}))}</button>
+        <button type="button" class="ghost" data-action="mental-exit-game">${escapeHtml(tr({en:"Back",es:"Volver"}))}</button>
+      </div>
+    </section>`;
   }
 
   function renderMentalCountdown(session) {
@@ -6210,6 +6222,7 @@
     if (!session || !meta) {
       return `<div class="planner-mental-empty">${escapeHtml(tr({ en: "No game selected.", es: "No hay juego seleccionado." }))}</div>`;
     }
+    if (session.phase === "instructions") return renderMentalInstructions(meta);
     if (session.phase === "countdown") {
       return renderMentalCountdown(session);
     }
@@ -6450,10 +6463,7 @@
     session.misses = 0;
     session.falseTaps = 0;
     session.reactionTimes = [];
-    speakMentalNarration(tr({
-      en: "Go No-Go. Tap green. Do not tap red. Stay calm and precise.",
-      es: "Go No-Go. Toca verde. No toques rojo. Mantente calmado y preciso."
-    }));
+    // Instructions were played before the countdown.
 
     const spawnStimulus = () => {
       if (!isActiveMentalSession(session) || session.phase !== "playing") return;
@@ -6532,10 +6542,7 @@
     session.input = [];
     session.showIndex = -1;
     session.showingSequence = true;
-    speakMentalNarration(tr({
-      en: "Memory Sequence. Memorize the color order, then repeat it exactly.",
-      es: "Secuencia de Memoria. Memoriza el orden de colores y luego repitelo exactamente."
-    }));
+    // Instructions were played before the countdown.
     startMentalMemoryRound(session, 1);
   }
 
@@ -6568,8 +6575,8 @@
     session.currentQuestion = random;
     session.questionStartedAt = performance.now();
     speakMentalNarration(tr({
-      en: `Quick Decision. ${random.prompt} Options: ${random.options.join(", ")}.`,
-      es: `Decision Rapida. ${random.prompt} Opciones: ${random.options.join(", ")}.`
+      en: `${random.prompt} Choose: ${random.options.join(". ")}.`,
+      es: `${random.prompt} Elige: ${random.options.join(". ")}.`
     }));
     renderMentalApp();
   }
@@ -6668,8 +6675,8 @@
     if (force || ruleChanged) {
       const ruleLabel = getMentalRuleLabel(session.rule || MENTAL_SWITCH_RULES[0]) || tr({ en: "Tap the higher number", es: "Toca el numero mas alto" });
       speakMentalNarration(tr({
-        en: `Rule Switch. ${ruleLabel}. Left ${left}. Right ${right}.`,
-        es: `Cambio de Regla. ${ruleLabel}. Izquierda ${left}. Derecha ${right}.`
+        en: `${ruleLabel}. Left, ${left}. Right, ${right}.`,
+        es: `${ruleLabel}. Izquierda, ${left}. Derecha, ${right}.`
       }));
     }
     session.roundStartedAt = performance.now();
@@ -6734,7 +6741,6 @@
     const localizedMeta = getLocalizedMentalMeta(normalized);
     speakMentalNarration(`${localizedMeta?.title || tr({ en: "Mind game", es: "Juego mental" })}. ${localizedMeta?.cue || ""}`);
     renderMentalApp();
-    startMentalCountdown(state.mentalSession);
     focusPlannerWindow(els.mentalShell || root, { smooth: true });
   }
 
@@ -6870,6 +6876,18 @@
     }
     if (action === "mental-open-game") {
       openMentalGame(trigger?.dataset?.game);
+      return true;
+    }
+    if (action === "mental-repeat-instructions") {
+      const meta = getLocalizedMentalMeta(state.mentalActiveGame);
+      if (!state.mentalAudioMuted) speakMentalNarration(meta.cue);
+      return true;
+    }
+    if (action === "mental-start-round") {
+      if (state.mentalSession?.phase === "instructions") {
+        stopMentalNarration();
+        startMentalCountdown(state.mentalSession);
+      }
       return true;
     }
     if (action === "mental-toggle-audio") {
@@ -11840,6 +11858,11 @@
     const target = event.target;
     if (!(target instanceof HTMLElement)) return;
 
+    if (target.matches("select[data-action='mental-voice-select']")) {
+      setMentalVoicePreference(target.value);
+      if (!state.mentalAudioMuted) speakMentalNarration(getLocalizedMentalMeta(state.mentalActiveGame).cue);
+      return;
+    }
     if (target.matches("select[data-action='pick-library']")) {
       const categoryId = target.dataset.category;
       const value = target.value;
@@ -12156,6 +12179,12 @@
       resizeFrame = requestAnimationFrame(autoResizeAllTextareas);
     };
     window.addEventListener("resize", scheduleResize, { passive: true });
+    if (supportsMentalNarration()) window.speechSynthesis.addEventListener?.("voiceschanged", () => {
+      if (state.mentalSession?.phase === "instructions" && state.mentalView === "game") {
+        const select = root.querySelector('[data-action="mental-voice-select"]');
+        if (select && document.activeElement !== select) select.parentElement.outerHTML = renderMentalVoiceOptions();
+      }
+    });
     if (typeof ResizeObserver === "function" && els.rows) {
       let lastWidth = -1;
       const observer = new ResizeObserver(entries => {

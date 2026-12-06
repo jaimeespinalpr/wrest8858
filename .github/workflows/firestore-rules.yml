@@ -1,0 +1,46 @@
+name: Deploy Firestore security rules
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/firestore-rules.yml'
+      - 'firestore.rules'
+      - 'tests/firestore-messaging.cjs'
+permissions:
+  contents: read
+concurrency:
+  group: firestore-rules-production
+  cancel-in-progress: false
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install rule test tools
+        run: npm install --no-save --package-lock=false firebase-tools@14 firebase@11 @firebase/rules-unit-testing@4
+      - name: Test messaging rules in isolated emulator
+        run: npx firebase emulators:exec --only firestore --project demo-wpl-rules "node tests/firestore-messaging.cjs"
+      - name: Deploy only Firestore rules to existing Firebase project
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT || secrets.FIREBASE_SERVICE_ACCOUNT_GARY_TEST_C557F }}
+        run: |
+          set -eu
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "::error::No authorized Firebase service account secret is configured. Add FIREBASE_SERVICE_ACCOUNT in GitHub Actions secrets."
+            exit 1
+          fi
+          umask 077
+          credentials="$(mktemp)"
+          trap 'rm -f "$credentials"' EXIT
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$credentials"
+          unset FIREBASE_SERVICE_ACCOUNT
+          export GOOGLE_APPLICATION_CREDENTIALS="$credentials"
+          npx firebase deploy --only firestore:rules --project gary-test-c557f --non-interactive
