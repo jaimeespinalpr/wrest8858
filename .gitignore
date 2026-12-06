@@ -11,3 +11,9 @@ firebase-config.js
 xcuserdata/
 
 .claude/
+
+# Short-lived CI authentication and rules rollback snapshots
+gha-creds-*.json
+rules-deploy-backup/
+firestore-debug.log
+firebase-debug.log
