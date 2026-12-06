@@ -63,6 +63,7 @@ jobs:
         uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
         with:
           project_id: gary-test-c557f
+          service_account: wpl-rules-deploy@gary-test-c557f.iam.gserviceaccount.com
           workload_identity_provider: projects/48604096321/locations/global/workloadIdentityPools/wpl-github/providers/github
       - name: Validate, back up, deploy and verify only Firestore rules
         run: node scripts/deploy-firestore-rules.cjs --publish
