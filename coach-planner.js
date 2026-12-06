@@ -104,6 +104,2772 @@
     }
   };
 
+  // Imported from Training-Planner at 695a89c (Young Guns Nashville); canonical names are kept.
+  const YGN_LIBRARY = [
+  {
+    "id": "ygn-roll_call-1",
+    "name": "Discuss the Tournament",
+    "categoryId": "roll_call",
+    "notes": ""
+  },
+  {
+    "id": "ygn-roll_call-2",
+    "name": "Discuss the Camp",
+    "categoryId": "roll_call",
+    "notes": ""
+  },
+  {
+    "id": "ygn-roll_call-3",
+    "name": "Discuss Upcoming Vacations",
+    "categoryId": "roll_call",
+    "notes": ""
+  },
+  {
+    "id": "ygn-roll_call-4",
+    "name": "Open Floor: Does Anyone Have Anything to Share?",
+    "categoryId": "roll_call",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-1",
+    "name": "High knees",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-2",
+    "name": "Butt kicks",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-3",
+    "name": "Side shuffles",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-4",
+    "name": "Carioca / grapevine",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-5",
+    "name": "Backpedal",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-6",
+    "name": "Progressive short sprints",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-7",
+    "name": "Seal jacks",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-8",
+    "name": "Jog with direction changes",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-9",
+    "name": "Jog + sprawls on whistle",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-10",
+    "name": "Jog + shots on whistle",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-11",
+    "name": "Bear crawl",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-12",
+    "name": "Crab walk",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-13",
+    "name": "Duck walk",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-14",
+    "name": "Frog jumps",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-15",
+    "name": "Bunny hops",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-16",
+    "name": "Army crawl",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-17",
+    "name": "Pummeling to Attack (Greco-Roman Pummeling)",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-18",
+    "name": "Shot-to-Feet Recovery (Return to Starting Position)",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-19",
+    "name": "Sit-Out Motion (All Directions)",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-20",
+    "name": "Headstand to Front Roll",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-21",
+    "name": "Handstand to Front Roll",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-22",
+    "name": "Back Roll to Headstand",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-23",
+    "name": "Back Roll to Handstand",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-24",
+    "name": "Cartwheel (Repeat on the Same Side)",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-25",
+    "name": "Roundoff",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-26",
+    "name": "Roundoff to Toe Touch to Back Roll",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-27",
+    "name": "Synchronized Bear Crawl (Both Hands and Both Legs Move Together) - Forward",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-28",
+    "name": "Synchronized Bear Crawl (Both Hands and Both Legs Move Together) - Backward",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-29",
+    "name": "Music-Based Coordination: Side-to-Side",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-30",
+    "name": "Music-Based Coordination: Forward and Backward",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-31",
+    "name": "Music-Based Coordination: One Hand Forward, One Hand Backward",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-32",
+    "name": "Music-Based Coordination: Opposite Hands Side-to-Side",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-33",
+    "name": "Partner Leapfrog",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-34",
+    "name": "Partner-Assisted Front Handspring",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-35",
+    "name": "Partner-Assisted Back Handspring",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-36",
+    "name": "Partner Bridge Carries",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-37",
+    "name": "Partner Fireman’s Carry Walk",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-38",
+    "name": "Partner Front Rolls",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-39",
+    "name": "Partner Back Rolls",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-40",
+    "name": "Partner Wheelbarrow Hops",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-41",
+    "name": "Agility and foot speed drills",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-42",
+    "name": "Core and coordination",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-43",
+    "name": "Front Roll",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-warm_up-44",
+    "name": "Back Roll",
+    "categoryId": "warm_up",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-1",
+    "name": "Stance and motion",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-2",
+    "name": "Level change drill",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-3",
+    "name": "Penetration step",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-4",
+    "name": "Knee slide penetration",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-5",
+    "name": "Motion to level change",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-6",
+    "name": "Motion to penetration step",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-7",
+    "name": "Fake shot drill",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-8",
+    "name": "Shadow shot entry",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-9",
+    "name": "Shadow single leg entry",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-10",
+    "name": "Shadow double leg entry",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-11",
+    "name": "Shadow high crotch entry",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-12",
+    "name": "Shot to feet recovery",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-13",
+    "name": "Shot and reshot",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-14",
+    "name": "Shot to cut the corner",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-15",
+    "name": "Single leg entry without finish",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-16",
+    "name": "Double leg entry without finish",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-17",
+    "name": "High crotch entry without finish",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-18",
+    "name": "Low single entry motion",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-19",
+    "name": "Sweep single entry motion",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-20",
+    "name": "Ankle pick motion",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-21",
+    "name": "Hand touch to shot",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-22",
+    "name": "Partner hand-touch reaction",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-23",
+    "name": "Mirror stance motion",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-24",
+    "name": "Partner mirror drill",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-25",
+    "name": "Wrist control setup",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-26",
+    "name": "Inside and Outside Tie Setup",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-27",
+    "name": "Collar tie setup",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-28",
+    "name": "Elbow pass setup",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-29",
+    "name": "Snap down setup",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-30",
+    "name": "Arm drag setup",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-31",
+    "name": "2-on-1 setup",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-32",
+    "name": "Russian tie entry",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-33",
+    "name": "Underhook entry",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-34",
+    "name": "Underhook and Overhook entry",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-35",
+    "name": "Head position battle",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-36",
+    "name": "Push-pull setup",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-37",
+    "name": "Circle to angle",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-38",
+    "name": "Create angle drill",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-39",
+    "name": "Clear tie and attack",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-40",
+    "name": "Hand fight to level change",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-41",
+    "name": "Hand fight to single leg",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-42",
+    "name": "Hand fight to double leg",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-43",
+    "name": "Hand fight to high crotch",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-44",
+    "name": "Pummeling to attack",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-45",
+    "name": "Underhook to knee tap",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-46",
+    "name": "Underhook to single leg",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-47",
+    "name": "Snap down to front headlock",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-48",
+    "name": "Front headlock position entry",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-49",
+    "name": "Sprawl to front headlock",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-50",
+    "name": "Front headlock to go-behind",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-51",
+    "name": "Single leg finish position",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-52",
+    "name": "Double leg finish position",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-53",
+    "name": "High crotch finish position",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-54",
+    "name": "Run the pipe drill",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-55",
+    "name": "Shelf the leg drill",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-56",
+    "name": "Crackdown position drill",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-57",
+    "name": "Whizzer position drill",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-58",
+    "name": "Limp leg drill",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-59",
+    "name": "Hip pressure drill",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-60",
+    "name": "Down block drill",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-61",
+    "name": "Down block to re-attack",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-62",
+    "name": "Sprawl, circle, face",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-63",
+    "name": "Sprawl to go-behind",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-64",
+    "name": "Baseline defense movement",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-65",
+    "name": "Sit-out motion",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-66",
+    "name": "Switch motion",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-67",
+    "name": "Stand-up motion",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-68",
+    "name": "Hip heist motion",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-69",
+    "name": "Granby motion",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-70",
+    "name": "Mat Return Footwork (Hips to the Mat, No Shoulder)",
+    "categoryId": "techniques",
+    "notes": "Bring the hips to the mat; do not land on the shoulder."
+  },
+  {
+    "id": "ygn-techniques-71",
+    "name": "Overhook Control",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-72",
+    "name": "Outside Step",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-73",
+    "name": "Inside Kick",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-74",
+    "name": "Inside Kick to Ankle Pick",
+    "categoryId": "techniques",
+    "notes": "Use the inside kick to draw a reaction, then change levels and secure the ankle pick."
+  },
+  {
+    "id": "ygn-techniques-75",
+    "name": "Lift position entry",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-76",
+    "name": "Gut wrench position drill",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-77",
+    "name": "Lace position drill",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-78",
+    "name": "Tilt position drill",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-79",
+    "name": "Par terre pressure drill",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-80",
+    "name": "Technique chain drill",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-81",
+    "name": "Position freeze drill",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-82",
+    "name": "Finish on whistle drill",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-83",
+    "name": "Top/Bottom Switch Routine",
+    "categoryId": "techniques",
+    "notes": ""
+  },
+  {
+    "id": "ygn-techniques-84",
+    "name": "Fake: Touch the Floor",
+    "categoryId": "techniques",
+    "notes": "Use a quick level change and hand touch to draw a defensive reaction, then attack."
+  },
+  {
+    "id": "ygn-techniques-85",
+    "name": "Fake: L-Shape",
+    "categoryId": "techniques",
+    "notes": "Create an L-shaped motion with the hands and level change to move the opponent before attacking."
+  },
+  {
+    "id": "ygn-techniques-86",
+    "name": "Fake: Squeeze the Limbs",
+    "categoryId": "techniques",
+    "notes": "Use controlled pressure on the opponent’s arms to create an opening; keep the motion safe and technical."
+  },
+  {
+    "id": "ygn-techniques-87",
+    "name": "Misdirection Knee Pull",
+    "categoryId": "techniques",
+    "notes": "Pull the opponent’s knee across your center line while stepping to an angle."
+  },
+  {
+    "id": "ygn-techniques-88",
+    "name": "Underhook Variation: Lift the Elbow",
+    "categoryId": "techniques",
+    "notes": "Lift the opponent’s elbow to clear space and establish a strong underhook."
+  },
+  {
+    "id": "ygn-techniques-89",
+    "name": "Underhook Variation: Pressure on the Far Shoulder",
+    "categoryId": "techniques",
+    "notes": "Drive controlled pressure through the far shoulder while maintaining head position."
+  },
+  {
+    "id": "ygn-techniques-90",
+    "name": "Underhook Variation: Pull the Opponent In Close",
+    "categoryId": "techniques",
+    "notes": "Bring the opponent close to establish chest-to-chest control and a secure underhook."
+  },
+  {
+    "id": "ygn-techniques-91",
+    "name": "Underhook Entry from a Single Leg",
+    "categoryId": "techniques",
+    "notes": "Use the single-leg position to come up and secure the underhook."
+  },
+  {
+    "id": "ygn-techniques-92",
+    "name": "Underhook Entry from an Overhook",
+    "categoryId": "techniques",
+    "notes": "Clear the overhook and swim inside to establish the underhook."
+  },
+  {
+    "id": "ygn-techniques-93",
+    "name": "Underhook Entry from a 2-on-1",
+    "categoryId": "techniques",
+    "notes": "Use the 2-on-1 control to create an opening and secure the underhook."
+  },
+  {
+    "id": "ygn-techniques-94",
+    "name": "Underhook to Inside Trip",
+    "categoryId": "techniques",
+    "notes": "Maintain upper-body control, step inside, and finish with an inside trip."
+  },
+  {
+    "id": "ygn-techniques-95",
+    "name": "Overhook to Inside Kick",
+    "categoryId": "techniques",
+    "notes": "Use the overhook to control the opponent while executing an inside kick."
+  },
+  {
+    "id": "ygn-techniques-96",
+    "name": "Headlock Pin and Pin Control",
+    "categoryId": "techniques",
+    "notes": "Practice safe headlock positioning, pressure, and control through the finish."
+  },
+  {
+    "id": "ygn-techniques-97",
+    "name": "Fireman’s Carry Entry",
+    "categoryId": "techniques",
+    "notes": "Set up the fireman’s carry from a controlled tie and finish with safe positioning."
+  },
+  {
+    "id": "ygn-techniques-98",
+    "name": "High Crotch vs. Single Leg vs. Knee Slide Entries",
+    "categoryId": "techniques",
+    "notes": "Compare the entries, body position, and transitions for each attack."
+  },
+  {
+    "id": "ygn-live_wrestling-1",
+    "name": "First attack wins",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-2",
+    "name": "First score wins",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-3",
+    "name": "30-second takedown match",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-4",
+    "name": "20-second score or defend",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-5",
+    "name": "One-minute neutral live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-6",
+    "name": "Short-time defense, winning by 1",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-7",
+    "name": "Short-time offense, losing by 1",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-8",
+    "name": "Sudden victory takedown",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-9",
+    "name": "Push-out / edge control situation",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-10",
+    "name": "Center mat control drill",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-11",
+    "name": "Start from hand fight",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-12",
+    "name": "Start from collar tie",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-13",
+    "name": "Start from inside tie",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-14",
+    "name": "Start from 2-on-1",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-15",
+    "name": "Start from underhook",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-16",
+    "name": "Start from over-under position",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-17",
+    "name": "Start from front headlock",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-18",
+    "name": "Start from single leg position",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-19",
+    "name": "Start from high crotch position",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-20",
+    "name": "Start from double leg position",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-21",
+    "name": "Start from low single position",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-22",
+    "name": "Start from crackdown position",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-23",
+    "name": "Start from whizzer position",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-24",
+    "name": "Start from opponent on your leg",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-25",
+    "name": "Start with one athlete already in on a shot",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-26",
+    "name": "Start with defender sprawled",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-27",
+    "name": "Start with attacker on knees",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-28",
+    "name": "Start from go-behind position",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-29",
+    "name": "Start from rear standing position",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-30",
+    "name": "Start from mat return position",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-31",
+    "name": "Start from par terre top",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-32",
+    "name": "Start from par terre bottom",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-33",
+    "name": "Gut wrench live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-34",
+    "name": "Lace position live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-35",
+    "name": "Tilt position live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-36",
+    "name": "Front headlock live finish",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-37",
+    "name": "Single leg finish live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-38",
+    "name": "Double leg finish live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-39",
+    "name": "High crotch finish live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-40",
+    "name": "Whizzer defense live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-41",
+    "name": "Sprawl and re-attack live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-42",
+    "name": "Down block to score live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-43",
+    "name": "Shot defense reaction live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-44",
+    "name": "Hand fight to score live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-45",
+    "name": "Snap down to score live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-46",
+    "name": "Underhook to score live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-47",
+    "name": "2-on-1 to score live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-48",
+    "name": "Re-attack only live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-49",
+    "name": "Defense-only live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-50",
+    "name": "Offense-only live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-51",
+    "name": "Bottom escape live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-52",
+    "name": "Top control live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-53",
+    "name": "Mat return live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-54",
+    "name": "Wall / boundary wrestling",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-55",
+    "name": "Circle back to center drill",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-56",
+    "name": "Score and reset",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-57",
+    "name": "Score, continue wrestling",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-58",
+    "name": "Chain wrestling live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-59",
+    "name": "Three-shot minimum live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-60",
+    "name": "No backing up live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-61",
+    "name": "Hands-only setup to shot",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-62",
+    "name": "Must score from setup",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-63",
+    "name": "Must clear tie before attacking",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-64",
+    "name": "Must re-attack after defending",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-65",
+    "name": "Must finish within 10 seconds",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-66",
+    "name": "Must hold position for 10 seconds",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-67",
+    "name": "Two takedowns to win",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-68",
+    "name": "Best of three takedowns",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-69",
+    "name": "King of the mat",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-70",
+    "name": "Shark bait drill",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-71",
+    "name": "Fresh partner every 30 seconds",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-72",
+    "name": "Fresh partner every minute",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-73",
+    "name": "High pace scramble live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-74",
+    "name": "Scramble to score",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-75",
+    "name": "Bad position recovery live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-76",
+    "name": "Protect the lead drill",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-77",
+    "name": "Comeback drill",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-78",
+    "name": "Down by 2 with 30 seconds left",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-79",
+    "name": "Up by 2 with 30 seconds left",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-80",
+    "name": "Last takedown wins",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-81",
+    "name": "First exposure wins",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-82",
+    "name": "Freestyle exposure live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-83",
+    "name": "Greco pummeling live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-84",
+    "name": "Greco body lock live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-85",
+    "name": "Par terre turn or defend",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-86",
+    "name": "Coach whistle reaction live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-87",
+    "name": "Random position live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-88",
+    "name": "Situation call-out live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-89",
+    "name": "Match pace goes",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-90",
+    "name": "3 x 30-second live goes",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-91",
+    "name": "5 x 1-minute live goes",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-92",
+    "name": "2-minute hard live",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-live_wrestling-93",
+    "name": "Full match simulation",
+    "categoryId": "live_wrestling",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-1",
+    "name": "Sprawl jumps",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-2",
+    "name": "Bear crawl forward",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-3",
+    "name": "Bear crawl backward",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-4",
+    "name": "Bear crawl lateral",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-5",
+    "name": "Crab walk forward",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-6",
+    "name": "Crab walk backward",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-7",
+    "name": "Plank shoulder taps",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-8",
+    "name": "Push-up to shoulder tap",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-9",
+    "name": "Partner push resistance",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-10",
+    "name": "Partner pull resistance",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-11",
+    "name": "Partner stance push-pull",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-12",
+    "name": "Shot defense reaction",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-13",
+    "name": "Hip pop reaction",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-14",
+    "name": "Core stabilization plank",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-15",
+    "name": "Side plank hold",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-16",
+    "name": "Hollow body hold",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-17",
+    "name": "Superman hold",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-18",
+    "name": "Sit-outs",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-19",
+    "name": "Hip heists",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-20",
+    "name": "Technical stand-ups",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-21",
+    "name": "Squat jumps",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-22",
+    "name": "Broad jumps",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-23",
+    "name": "Split squat jumps",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-24",
+    "name": "Lateral bounds",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-25",
+    "name": "Skater jumps",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-26",
+    "name": "Tuck jumps",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-27",
+    "name": "Burpees",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-28",
+    "name": "Medicine ball slams",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-29",
+    "name": "Medicine ball chest pass",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-30",
+    "name": "Medicine ball rotational throw",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-31",
+    "name": "Band-resisted shots",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-32",
+    "name": "Band-resisted sprawls",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-33",
+    "name": "Partner bear crawl chase",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-34",
+    "name": "Rope climbs",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-35",
+    "name": "Farmer carries",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-36",
+    "name": "Sandbag carries",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-37",
+    "name": "Sandbag cleans",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-38",
+    "name": "Partner carries",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-39",
+    "name": "Fireman’s carry walk",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-40",
+    "name": "Wall sits",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-41",
+    "name": "Walking lunges",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-42",
+    "name": "Reverse lunges",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-43",
+    "name": "Cossack squats",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-44",
+    "name": "Push-ups",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-45",
+    "name": "Pull-ups",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-46",
+    "name": "Chin-ups",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-47",
+    "name": "Dips",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-48",
+    "name": "Battle ropes",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-49",
+    "name": "Sled push",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-50",
+    "name": "Sled pull",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-strength-51",
+    "name": "Short explosive sprawls",
+    "categoryId": "strength",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-1",
+    "name": "Light jog cool down",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-2",
+    "name": "Slow walk around the mat",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-3",
+    "name": "Deep breathing reset",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-4",
+    "name": "Box breathing",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-5",
+    "name": "Breathing while lying on the mat",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-6",
+    "name": "Controlled inhale and exhale",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-7",
+    "name": "Full body relaxation",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-8",
+    "name": "Neck stretch",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-9",
+    "name": "Shoulder stretch",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-10",
+    "name": "Triceps stretch",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-11",
+    "name": "Chest opener stretch",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-12",
+    "name": "Wrist and forearm stretch",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-13",
+    "name": "Hip flexor stretch",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-14",
+    "name": "Hamstring stretch",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-15",
+    "name": "Quad stretch",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-16",
+    "name": "Groin stretch",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-17",
+    "name": "Butterfly stretch",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-18",
+    "name": "Pigeon stretch",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-19",
+    "name": "Child’s pose",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-20",
+    "name": "Cobra stretch",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-21",
+    "name": "Downward dog stretch",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-22",
+    "name": "Low lunge stretch",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-23",
+    "name": "Seated forward fold",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-24",
+    "name": "Figure-four stretch",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-25",
+    "name": "Calf stretch",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-26",
+    "name": "Ankle mobility reset",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-27",
+    "name": "Partner assisted stretching",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-28",
+    "name": "Foam rolling",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-29",
+    "name": "Light band shoulder mobility",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-30",
+    "name": "Post-practice gratitude circle",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-31",
+    "name": "Team huddle closing",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-32",
+    "name": "Coach message of the day",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-33",
+    "name": "Athlete reflection",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-34",
+    "name": "One thing learned today",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-35",
+    "name": "One thing to improve tomorrow",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-36",
+    "name": "Best effort moment",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-37",
+    "name": "Mental reset after practice",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-38",
+    "name": "Eyes-closed breathing",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-39",
+    "name": "Lie on the mat and visualize a full match",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-40",
+    "name": "Visualize the first whistle",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-41",
+    "name": "Visualize staying calm under pressure",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-42",
+    "name": "Visualize defending the first attack",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-43",
+    "name": "Visualize scoring the first point",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-44",
+    "name": "Visualize finishing a single leg",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-45",
+    "name": "Visualize finishing a double leg",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-46",
+    "name": "Visualize finishing a high crotch",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-47",
+    "name": "Visualize escaping a bad position",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-48",
+    "name": "Visualize winning a scramble",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-49",
+    "name": "Visualize scoring near the edge",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-50",
+    "name": "Visualize controlling center mat",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-51",
+    "name": "Visualize recovering after giving up points",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-52",
+    "name": "Visualize winning the last exchange",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-53",
+    "name": "Visualize wrestling with confidence",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-54",
+    "name": "Visualize hand fighting with pressure",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-55",
+    "name": "Visualize hitting your best move",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-56",
+    "name": "Visualize chaining attacks",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-57",
+    "name": "Visualize defending and re-attacking",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-58",
+    "name": "Visualize winning in overtime",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-59",
+    "name": "Visualize hearing the final whistle",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-60",
+    "name": "Visualize raising your hand after victory",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-61",
+    "name": "Visualize winning a tournament",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-62",
+    "name": "Visualize stepping onto the podium",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-63",
+    "name": "Visualize receiving the gold medal",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-64",
+    "name": "Visualize representing your team with pride",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-65",
+    "name": "Visualize staying disciplined during hard matches",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-66",
+    "name": "Visualize walking into the arena confident",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-67",
+    "name": "Visualize warming up before finals",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-68",
+    "name": "Visualize beating a tough opponent",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-69",
+    "name": "Visualize bouncing back after a mistake",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-70",
+    "name": "Visualize executing the game plan",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-71",
+    "name": "Visualize your coach giving instructions",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-72",
+    "name": "Visualize your teammates supporting you",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-73",
+    "name": "Visualize shaking hands with respect",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-74",
+    "name": "Visualize becoming a champion",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-75",
+    "name": "Positive self-talk repetition",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-76",
+    "name": "Repeat: I am ready",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-77",
+    "name": "Repeat: I stay calm",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-78",
+    "name": "Repeat: I control my position",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-79",
+    "name": "Repeat: I can defend and score",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-80",
+    "name": "Repeat: I finish strong",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-81",
+    "name": "Repeat: I trust my training",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-82",
+    "name": "Repeat: I wrestle with purpose",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-83",
+    "name": "Repeat: I compete with courage",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-84",
+    "name": "Repeat: I am prepared",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-cool_down-85",
+    "name": "Repeat: I belong here",
+    "categoryId": "cool_down",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-1",
+    "name": "Remember to eat well before and after practice",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-2",
+    "name": "Hydrate throughout the day",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-3",
+    "name": "Bring your water bottle to every practice",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-4",
+    "name": "Get enough sleep every night",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-5",
+    "name": "Take recovery seriously",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-6",
+    "name": "Respect your body and listen to pain signals",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-7",
+    "name": "Manage your weight the right way",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-8",
+    "name": "Do not cut weight in unhealthy ways",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-9",
+    "name": "Eat clean during competition week",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-10",
+    "name": "Avoid junk food before tournaments",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-11",
+    "name": "Pack healthy snacks for long tournament days",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-12",
+    "name": "Stay consistent with your nutrition",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-13",
+    "name": "Keep your gear clean",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-14",
+    "name": "Bring wrestling shoes every day",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-15",
+    "name": "Bring running shoes when needed",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-16",
+    "name": "Bring extra clothes after practice",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-17",
+    "name": "Wash your knee pads regularly",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-18",
+    "name": "Trim your fingernails",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-19",
+    "name": "Shower immediately after practice",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-20",
+    "name": "Report any skin issues right away",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-21",
+    "name": "Respect your teammates",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-22",
+    "name": "Respect your coaches",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-23",
+    "name": "Respect your parents and supporters",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-24",
+    "name": "Be on time",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-25",
+    "name": "Be ready before practice starts",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-26",
+    "name": "No excuses, just effort",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-27",
+    "name": "Stay disciplined outside the wrestling room",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-28",
+    "name": "Surround yourself with good people",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-29",
+    "name": "Choose friends who push you to be better",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-30",
+    "name": "Stay away from negative influences",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-31",
+    "name": "Protect your focus",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-32",
+    "name": "Take care of your grades",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-33",
+    "name": "Be responsible at school",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-34",
+    "name": "Be a leader in the classroom",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-35",
+    "name": "Be a leader in the wrestling room",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-36",
+    "name": "Help younger teammates",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-37",
+    "name": "Encourage your teammates",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-38",
+    "name": "Celebrate team success",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-39",
+    "name": "Learn from losses",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-40",
+    "name": "Do not let one bad day define you",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-41",
+    "name": "Control what you can control",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-42",
+    "name": "Stay humble after wins",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-43",
+    "name": "Stay hungry after losses",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-44",
+    "name": "Keep a positive attitude",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-45",
+    "name": "Trust the process",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-46",
+    "name": "Practice with purpose",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-47",
+    "name": "Compete with courage",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-48",
+    "name": "Stay mentally strong",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-49",
+    "name": "Visualize your goals daily",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-50",
+    "name": "Write down your goals",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-51",
+    "name": "Review your goals every week",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-52",
+    "name": "Ask questions when you do not understand",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-53",
+    "name": "Communicate with coaches",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-54",
+    "name": "Tell coaches about injuries early",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-55",
+    "name": "Take care of your mental health",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-56",
+    "name": "Do your recovery work",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-57",
+    "name": "Stretch after practice",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-58",
+    "name": "Ice or recover when needed",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-59",
+    "name": "Prepare your bag the night before",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-60",
+    "name": "Check tournament times early",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-61",
+    "name": "Know your weight class",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-62",
+    "name": "Know your competition schedule",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-63",
+    "name": "Stay ready for weigh-ins",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-64",
+    "name": "Represent the team with pride",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-65",
+    "name": "Represent your family with pride",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-66",
+    "name": "Represent yourself with discipline",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-67",
+    "name": "Remember why you started",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-68",
+    "name": "Leave the room better than you found it",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-69",
+    "name": "Clean up after yourself",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-70",
+    "name": "Keep the mat area clean",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-71",
+    "name": "No phones during practice",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-72",
+    "name": "Be present",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-73",
+    "name": "Give full effort until the final whistle",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-74",
+    "name": "Finish every drill strong",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-75",
+    "name": "Be coachable",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-76",
+    "name": "Body language matters",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-77",
+    "name": "Champions do the little things right",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-78",
+    "name": "Consistency beats motivation",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-79",
+    "name": "Discipline creates confidence",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-80",
+    "name": "Your habits become your results",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-81",
+    "name": "Eat right, sleep right, train right",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-82",
+    "name": "Good choices outside practice win matches",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-83",
+    "name": "Take pride in doing hard things",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-84",
+    "name": "Every practice is a chance to improve",
+    "categoryId": "announcements",
+    "notes": ""
+  },
+  {
+    "id": "ygn-announcements-85",
+    "name": "Today’s effort becomes tomorrow’s result",
+    "categoryId": "announcements",
+    "notes": ""
+  }
+];
+  const YGN_NOTES = new Map(YGN_LIBRARY.map(entry => [entry.name.toLowerCase(), entry.notes]));
+  let plannerLanguageOverride = "";
+  try { plannerLanguageOverride = localStorage.getItem("wpl_wrestling_planner_language_v1") || ""; } catch {}
   const INITIAL_LIBRARY = [
     { id: "lib-rc-1", name: "Review today's scoring focus", categoryId: "roll_call" },
     { id: "lib-rc-2", name: "Set match cue for the room", categoryId: "roll_call" },
@@ -1043,7 +3809,9 @@
           if (!name) return null;
           return {
             id: String(item?.id || makeId()),
-            name
+            name,
+            notes: String(item?.notes || ""),
+            minutes: Math.max(0, Number(item?.minutes) || 0)
           };
         })
         .filter(Boolean);
@@ -1278,7 +4046,7 @@
       ...getDefaultCategoryNames(),
       ...persistedCategoryNames
     },
-    exerciseLibrary: mergePlannerLibraryEntries(INITIAL_LIBRARY, readJson(STORAGE_KEYS.library, INITIAL_LIBRARY)),
+    exerciseLibrary: mergePlannerLibraryEntries(readJson(STORAGE_KEYS.library, INITIAL_LIBRARY), INITIAL_LIBRARY, YGN_LIBRARY.filter(entry => persistedWrestlingCategories.some(category => category.id === entry.categoryId))),
     schedule: normalizePlannerScheduleState(dailyState.schedule || {}, persistedWrestlingCategories),
     categoryTimes: normalizePlannerCategoryTimesState(dailyState.categoryTimes || {}, persistedWrestlingCategories),
     coachLibraries: [],
@@ -1500,6 +4268,9 @@
 
   function persistDaily({ syncCloud = true, updatedAt = "" } = {}) {
     const safeUpdatedAt = String(updatedAt || "").trim() || new Date().toISOString();
+    state.docInfo.totalTime = String(getUsedTime());
+    if (els.totalTimeInput) els.totalTimeInput.value = state.docInfo.totalTime;
+    updatePrintMetaValues();
     state.dailyDateSeedKey = getTodayDateKey();
     state.dailyDraftUpdatedAt = safeUpdatedAt;
     writeJson(STORAGE_KEYS.daily, {
@@ -1621,7 +4392,7 @@
   }
 
   function getUsedTime() {
-    return getPlannerCategories().reduce((total, category) => total + parseTimeValue(state.categoryTimes[category.id]), 0);
+    return getPlannerCategories().reduce((total, category) => total + Math.max(0, parseTimeValue(state.categoryTimes[category.id])), 0);
   }
 
   function normalizeTotalTime(rawValue) {
@@ -1635,7 +4406,7 @@
       els.datePrintValue.textContent = formatDateForPrint(state.docInfo.date);
     }
     if (els.totalTimePrintValue) {
-      const total = Math.max(1, parseTimeValue(state.docInfo.totalTime || "90"));
+      const total = getUsedTime();
       els.totalTimePrintValue.textContent = `${total} min`;
     }
   }
@@ -1731,8 +4502,8 @@
     const coachLabel = tr({ en: "Coach", es: "Entrenador" });
     const seasonLabel = tr({ en: "Season", es: "Temporada" });
     const totalTimeLabel = tr({ en: "Total Time", es: "Tiempo Total" });
-    const activityLabel = "ACTIVITY";
-    const timeLabel = "TIME";
+    const activityLabel = tr({ en: "ACTIVITY", es: "ACTIVIDAD" });
+    const timeLabel = tr({ en: "TIME", es: "TIEMPO" });
     const minutesLabel = tr({ en: "min", es: "min" });
     const noDataLabel = tr({ en: "No data", es: "Sin datos" });
     const noItemsLabel = tr({ en: "No plan sections saved yet.", es: "Todavia no hay secciones del plan guardadas." });
@@ -1744,7 +4515,11 @@
     const titleLabel = printDateLabel && printDateLabel !== "--" && !baseTitleLabel.includes(printDateLabel)
       ? `${baseTitleLabel} - ${printDateLabel}`
       : baseTitleLabel;
-    const rows = getRows();
+    const rows = getPlannerCategories().map(category => ({
+      activity: getCategoryNameById(category.id),
+      notes: (state.schedule[category.id] || []).filter(item => String(item.name || "").trim()).map(item => item.name + (Number(item.minutes) > 0 ? " (" + item.minutes + " min)" : "") + (item.notes ? ": " + item.notes : "")),
+      time: String(state.categoryTimes[category.id] || "0")
+    })).filter(row => row.notes.length);
     const borderColor = ensureDarkPrintColor(settings.borderColor, DEFAULT_PRINT_BORDER_COLOR);
     const textColor = ensureDarkPrintColor(settings.textColor, borderColor);
     const lineColor = mixHexColors(borderColor, "#ffffff", 0.72);
@@ -1755,7 +4530,7 @@
     const rowsMarkup = rows.length
       ? rows.map((row) => {
         const noteMarkup = row.notes.length
-          ? `<div class="wtp-print-notes-list">${row.notes.map((line) => `<div class="wtp-print-note-line">${escapePrintHtml(line)}</div>`).join("")}</div>`
+          ? `<div class="wtp-print-notes-list">${escapePrintHtml(row.notes.join(", "))}</div>`
           : `<div class="wtp-print-note-line wtp-print-note-line-empty">&nbsp;</div>`;
         const timeValue = row.time ? `${row.time} ${minutesLabel}` : "--";
         return `
@@ -1780,6 +4555,7 @@
 
     return `
       <div class="wtp-print-sheet" style="--wtp-print-border: ${escapePrintHtml(borderColor)}; --wtp-print-text: ${escapePrintHtml(textColor)}; --wtp-print-line: ${escapePrintHtml(lineColor)};">
+        ${settings.logoSrc ? `<div class="wtp-print-logo-wrap"><img class="wtp-print-logo" src="${escapePrintHtml(settings.logoSrc)}" alt=""></div>` : ""}
         <div class="wtp-print-header-box">
           ${watermarkMarkup}
           <div class="wtp-print-title">${escapePrintHtml(titleLabel)}</div>
@@ -2252,7 +5028,10 @@
 
   function updateTimeStatus() {
     const used = getUsedTime();
-    const planned = Math.max(1, parseTimeValue(state.docInfo.totalTime));
+    state.docInfo.totalTime = String(used);
+    if (els.totalTimeInput) els.totalTimeInput.value = String(used);
+    if (els.totalTimePrintValue) els.totalTimePrintValue.textContent = `${used} min`;
+    const planned = used;
     if (els.timeLabel) {
       els.timeLabel.textContent = `${used}/${planned} min`;
     }
@@ -5268,6 +8047,7 @@
   }
 
   function getPlannerLang() {
+    if (plannerLanguageOverride === "en" || plannerLanguageOverride === "es") return plannerLanguageOverride;
     try {
       if (typeof currentLang === "string" && currentLang) {
         return String(currentLang).toLowerCase().startsWith("es") ? "es" : "en";
@@ -5480,12 +8260,8 @@
     (Array.isArray(categories) ? categories : []).forEach((category) => {
       const list = Array.isArray(value?.[category.id]) ? value[category.id] : [];
       next[category.id] = list
-        .map((item) => {
-          if (typeof item === "string") return item.trim();
-          return String(item?.name || "").trim();
-        })
-        .filter(Boolean)
-        .map((name) => ({ id: makeId(), name }));
+        .map((item) => ({ id: makeId(), name: String(typeof item === "string" ? item : item?.name || "").trim(), notes: String(item?.notes || ""), minutes: Math.max(0, Number(item?.minutes) || 0) }))
+        .filter(item => item.name);
     });
     return next;
   }
@@ -6461,89 +9237,104 @@
       .replace(/[^\x20-\x7E¡-ÿ]/g, "");
   }
 
+  // Young Guns daily-schedule layout, adapted to the existing PDFLib and club settings.
   async function buildPlannerPlanPdfBytes(planName) {
-    if (typeof ensurePdfLibLoaded !== "function") throw new Error("pdf_lib_loader_missing");
-    const PDFLib = await ensurePdfLibLoaded();
-    const doc = await PDFLib.PDFDocument.create();
-    const font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
-    const bold = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
-    const accentHex = ensureDarkPrintColor(state.settings?.printBorderColor, DEFAULT_PRINT_BORDER_COLOR);
-    const accentMatch = /^#?([0-9a-f]{6})$/i.exec(String(accentHex || ""));
-    const accentNum = accentMatch ? parseInt(accentMatch[1], 16) : 0x0d6b4a;
-    const accent = PDFLib.rgb(((accentNum >> 16) & 255) / 255, ((accentNum >> 8) & 255) / 255, (accentNum & 255) / 255);
-    const black = PDFLib.rgb(0.12, 0.14, 0.16);
-    const gray = PDFLib.rgb(0.45, 0.48, 0.52);
-    const pageSize = [612, 792];
-    const margin = 54;
-    const maxWidth = pageSize[0] - margin * 2;
-    let page = doc.addPage(pageSize);
-    let y = pageSize[1] - margin;
-
-    const ensureRoom = (needed) => {
-      if (y - needed < margin) {
-        page = doc.addPage(pageSize);
-        y = pageSize[1] - margin;
+    const lib = await ensurePdfLibLoaded();
+    const doc = await lib.PDFDocument.create();
+    const font = await doc.embedFont(lib.StandardFonts.Helvetica);
+    const bold = await doc.embedFont(lib.StandardFonts.HelveticaBold);
+    const rgb = hex => { const n=parseInt(String(hex).replace("#",""),16); return lib.rgb(((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255); };
+    const settings = state.settings || {};
+    const accent = rgb(ensureDarkPrintColor(settings.printBorderColor, DEFAULT_PRINT_BORDER_COLOR));
+    const ink = rgb(ensureDarkPrintColor(settings.printTextColor, "#1a1a1a"));
+    const gray = rgb("#555555");
+    const W=612,H=792,margin=28,left=36,right=576,timeX=484,frameBottom=55,tableTop=594;
+    const clean = value => sanitizePdfText(value).replace(/\s+/g," ").trim();
+    const wrap = (value,f,size,width) => {
+      const lines=[]; let line="";
+      for(const word of clean(value).split(" ").filter(Boolean)){
+        let remaining=word;
+        if(line && f.widthOfTextAtSize(line+" "+remaining,size)>width){lines.push(line);line="";}
+        while(f.widthOfTextAtSize(remaining,size)>width){let n=1;while(n<remaining.length&&f.widthOfTextAtSize(remaining.slice(0,n+1),size)<=width)n++;lines.push(remaining.slice(0,n));remaining=remaining.slice(n);}
+        if(remaining)line=line?line+" "+remaining:remaining;
       }
+      if(line)lines.push(line);return lines.length?lines:[""];
     };
-    const wrapText = (text, fnt, size) => {
-      const words = sanitizePdfText(text).split(/\s+/).filter(Boolean);
-      const lines = [];
-      let line = "";
-      words.forEach((word) => {
-        const candidate = line ? `${line} ${word}` : word;
-        if (fnt.widthOfTextAtSize(candidate, size) > maxWidth && line) {
-          lines.push(line);
-          line = word;
-        } else {
-          line = candidate;
-        }
-      });
-      if (line) lines.push(line);
-      return lines.length ? lines : [""];
+    let logo=null;
+    if(settings.logoUrl){
+      try{
+        const response=await fetch(settings.logoUrl);if(!response.ok)throw Error("logo");
+        const bytes=await response.arrayBuffer();
+        try{logo=await doc.embedPng(bytes);}catch{logo=await doc.embedJpg(bytes);}
+      }catch(error){console.warn("Planner logo unavailable for PDF",error);}
+    }
+    const text=(page,value,x,y,size=10,f=font,color=ink,align="left")=>{
+      const v=clean(value); if(!v)return;
+      const width=f.widthOfTextAtSize(v,size);
+      page.drawText(v,{x:align==="center"?x-width/2:align==="right"?x-width:x,y,size,font:f,color});
     };
-    const drawLine = (text, fnt, size, color, gap = 4, indent = 0) => {
-      wrapText(text, fnt, size).forEach((ln) => {
-        ensureRoom(size + gap);
-        page.drawText(ln, { x: margin + indent, y: y - size, size, font: fnt, color });
-        y -= size + gap;
-      });
+    const line=(page,x1,y1,x2,y2,width=.45)=>page.drawLine({start:{x:x1,y:y1},end:{x:x2,y:y2},thickness:width,color:accent});
+    const titleLines=wrap(planName||tr({en:"Practice Plan",es:"Plan de entrenamiento"}),bold,12,W-96).slice(0,3);
+    const date=state.docInfo.date||getTodayDateKey();
+    const total=getUsedTime();
+    const drawPage=()=>{
+      const p=doc.addPage([W,H]);
+      if(logo){
+        const ratio=Math.min(132/logo.width,92/logo.height);
+        p.drawImage(logo,{x:(W-logo.width*ratio)/2,y:H-18-logo.height*ratio,width:logo.width*ratio,height:logo.height*ratio});
+        const wr=Math.min(360/logo.width,300/logo.height);
+        p.drawImage(logo,{x:(W-logo.width*wr)/2,y:(frameBottom+tableTop-logo.height*wr)/2,width:logo.width*wr,height:logo.height*wr,opacity:.1});
+      }else text(p,settings.clubName||"Wrestling Performance Lab",W/2,H-50,18,bold,accent,"center");
+      titleLines.forEach((v,i)=>text(p,v,W/2,H-126-i*13,12,bold,ink,"center"));
+      // Rounded border is the same Daily Schedule framing used by Young Guns.
+      p.drawSvgPath("M 12 0 H 544 Q 556 0 556 12 V 561 Q 556 573 544 573 H 12 Q 0 573 0 561 V 12 Q 0 0 12 0 Z",{x:margin,y:frameBottom+573,borderColor:accent,borderWidth:1.5});
+      text(p,tr({en:"Daily Schedule",es:"Horario diario"}),left+6,576,11,bold);
+      text(p,tr({en:"Date",es:"Fecha"}),W/2,580,8,bold,ink,"center");
+      text(p,date,W/2,565,10,font,ink,"center");
+      text(p,tr({en:"Total Time",es:"Tiempo total"}),right-4,580,8,bold,ink,"right");
+      text(p,total+" min",right-4,565,10,bold,ink,"right");
+      line(p,left,553,right,553,.8);
+      text(p,tr({en:"ACTIVITY",es:"ACTIVIDAD"}),left+8,538,9,bold);
+      text(p,tr({en:"TIME",es:"TIEMPO"}),(timeX+right)/2,538,9,bold,ink,"center");
+      line(p,left,529,right,529,.8);
+      return p;
     };
-
-    drawLine(state.settings?.clubName || "United Wrestling Club", bold, 20, accent, 6);
-    drawLine(planName, bold, 14, black, 6);
-    const metaParts = [];
-    const dateLabel = formatDateForPrint(state.docInfo.date || getTodayDateKey());
-    if (dateLabel) metaParts.push(`${tr({ en: "Date", es: "Fecha" })}: ${dateLabel}`);
-    const coachName = String(state.settings?.coach || "").trim();
-    if (coachName) metaParts.push(`${tr({ en: "Coach", es: "Entrenador" })}: ${coachName}`);
-    metaParts.push(`${tr({ en: "Total time", es: "Tiempo total" })}: ${state.docInfo.totalTime || "90"} min`);
-    drawLine(metaParts.join("   |   "), font, 10, gray, 12);
-
-    ensureRoom(8);
-    page.drawLine({ start: { x: margin, y }, end: { x: pageSize[0] - margin, y }, thickness: 1.4, color: accent });
-    y -= 14;
-
-    getPlannerCategories().forEach((category) => {
-      const items = (state.schedule[category.id] || [])
-        .map((entry) => String(entry?.name || "").trim())
-        .filter(Boolean);
-      const time = String(state.categoryTimes[category.id] || "").trim();
-      ensureRoom(40);
-      drawLine(`${getCategoryNameById(category.id)}${time ? `  (${time} min)` : ""}`, bold, 12, accent, 6);
-      if (!items.length) {
-        drawLine(tr({ en: "- No exercises listed", es: "- Sin ejercicios anotados" }), font, 10.5, gray, 4, 10);
-      } else {
-        items.forEach((item, index) => drawLine(`${index + 1}. ${item}`, font, 10.5, black, 4, 10));
+    // Move the frame and metadata below the title; table spans the rest of the page.
+    let page=drawPage(),y=529;
+    const room=needed=>{if(y-needed<frameBottom+8){page=drawPage();y=529;}};
+    const cell=(h)=>{line(page,left,y,left,y-h);line(page,timeX,y,timeX,y-h);line(page,right,y,right,y-h);line(page,left,y-h,right,y-h);y-=h;};
+    const categories=getPlannerCategories();
+    let hasRows=false;
+    for(const category of categories){
+      const items=(state.schedule[category.id]||[]).filter(item=>String(item?.name||"").trim());
+      if(!items.length)continue;
+      hasRows=true;
+      const names=wrap(getCategoryNameById(category.id),bold,11,timeX-left-16);
+      const headingH=names.length*13+10;
+      room(headingH+21);
+      names.forEach((v,i)=>text(page,v,left+8,y-15-i*13,11,bold,accent));
+      text(page,(state.categoryTimes[category.id]||"0")+" min",(timeX+right)/2,y-15,10,bold,ink,"center");
+      cell(headingH);
+      const exerciseList=items.map(item=>clean(item.name)+(Number(item.minutes)>0?" ("+item.minutes+" min)":"")+(item.notes?": "+clean(item.notes):"")).join(", ");
+      const lines=wrap(exerciseList,font,10,timeX-left-16);
+      let index=0;
+      while(index<lines.length){
+        room(23);
+        const fit=Math.max(1,Math.floor((y-frameBottom-16)/13));
+        const chunk=lines.slice(index,index+fit);
+        chunk.forEach((v,i)=>text(page,v,left+8,y-14-i*13,10,font));
+        cell(chunk.length*13+10);
+        index+=chunk.length;
       }
-      y -= 8;
+    }
+    if(!hasRows){text(page,tr({en:"No activities",es:"Sin actividades"}),left+8,y-15);cell(24);}
+    const pages=doc.getPages();
+    const footer=[settings.coach,settings.season,settings.footerMessage].filter(Boolean).join(" | ");
+    pages.forEach((p,i)=>{
+      text(p,"Training Planner | "+(i+1)+" / "+pages.length,margin,23,8,font,gray);
+      wrap(footer,font,8,310).slice(0,2).forEach((v,j)=>text(p,v,W-margin,33-j*10,8,font,gray,"right"));
     });
-
-    y -= 6;
-    const footer = String(state.settings?.footerMessage || "").trim()
-      || `${String(state.settings?.coach || "").trim()} ${String(state.settings?.season || "").trim()}`.trim();
-    if (footer) drawLine(footer, font, 9, gray, 4);
-
-    return doc.save();
+    doc.setTitle(clean(planName)||"Training Planner");return doc.save();
   }
 
   function buildPlanPdfFileName(planName) {
@@ -7713,7 +10504,7 @@
       : incomingLibrary;
     state.categoryNames = mergedNames;
     state.categoryTimes = mergedTimes;
-    state.exerciseLibrary = mergedLibrary;
+    state.exerciseLibrary = mergePlannerLibraryEntries(mergedLibrary, YGN_LIBRARY.filter(entry => mergedCategories.some(category => category.id === entry.categoryId)));
     reconcilePlannerDataForCategories({ keepLibraryUnknown: false });
     persistCategories();
     persistCategoryNames();
@@ -7999,7 +10790,7 @@
   function addToSchedule(categoryId, exerciseName) {
     const safeCategoryId = normalizeCategoryId(categoryId);
     const cleanName = String(exerciseName || "");
-    const nextItem = { id: makeId(), name: cleanName };
+    const nextItem = { id: makeId(), name: cleanName, notes: YGN_NOTES.get(cleanName.trim().toLowerCase()) || "", minutes: 0 };
     state.schedule[safeCategoryId] = [...(state.schedule[safeCategoryId] || []), nextItem];
     state.pendingFocus = cleanName.trim() ? null : { categoryId: safeCategoryId, itemId: nextItem.id };
     persistDaily();
@@ -8712,6 +11503,11 @@
                 rows="1"
                 placeholder="${escapeHtml(typeDrillPlaceholder)}"
               >${escapeHtml(item.name)}</textarea>
+              <details class="planner-exercise-details" style="grid-column:1/-1; width:100%; margin:3px 0;">
+                <summary>${escapeHtml(tr({ en: "Details", es: "Detalles" }))}${item.minutes ? ` · ${item.minutes} min` : ""}</summary>
+                <label style="display:block;margin:6px 0;">${escapeHtml(tr({ en: "Exercise minutes (optional)", es: "Minutos del ejercicio (opcional)" }))}<input type="number" min="0" step="1" data-action="exercise-minutes" data-category="${category.id}" data-item-id="${item.id}" value="${escapeHtml(String(item.minutes || ""))}"></label>
+                <textarea rows="2" data-action="exercise-details" data-category="${category.id}" data-item-id="${item.id}" placeholder="${escapeHtml(tr({ en: "Coaching details", es: "Detalles técnicos" }))}">${escapeHtml(item.notes || "")}</textarea>
+              </details>
               <div class="planner-item-print-text">${escapeHtml(item.name || "-")}</div>
               <button type="button" class="ghost planner-remove-item-btn" data-action="remove-item" data-category="${category.id}" data-item-id="${item.id}" aria-label="${escapeHtml(deleteLabel)}">-</button>
             </li>
@@ -8793,13 +11589,29 @@
   }
 
   function applyPlannerLanguageToStaticDom() {
+    const languageSelect = document.getElementById("plannerLanguageSelect");
+    if (languageSelect) languageSelect.value = getPlannerLang();
+    const languageLabel = document.getElementById("plannerLanguageLabel");
+    if (languageLabel) languageLabel.textContent = tr({ en: "Planner language", es: "Idioma del plan" });
+    const dateLabel = document.getElementById("plannerDateLabel");
+    if (dateLabel) dateLabel.textContent = tr({ en: "Date", es: "Fecha" });
+    const totalLabel = document.getElementById("plannerTotalTimeLabel");
+    if (totalLabel) totalLabel.textContent = tr({ en: "Total Time (min)", es: "Tiempo total (min)" });
+    if (languageSelect && !languageSelect.dataset.bound) {
+      languageSelect.dataset.bound = "1";
+      languageSelect.addEventListener("change", () => {
+        plannerLanguageOverride = languageSelect.value === "es" ? "es" : "en";
+        try { localStorage.setItem("wpl_wrestling_planner_language_v1", plannerLanguageOverride); } catch {}
+        render();
+      });
+    }
     if (els.openSettingsBtn) els.openSettingsBtn.textContent = tr({ en: "Customize", es: "Personalizar" });
     if (els.openLibraryBtn) els.openLibraryBtn.textContent = tr({ en: "Library", es: "Libreria" });
     if (els.loadTemplateBtn) els.loadTemplateBtn.textContent = tr({ en: "Open saved plans", es: "Abrir planes guardados" });
     if (els.saveTemplateTopBtn) els.saveTemplateTopBtn.textContent = tr({ en: "Save plan", es: "Guardar plan" });
     if (els.sendAthletesTopBtn) els.sendAthletesTopBtn.textContent = tr({ en: "Share plan", es: "Compartir plan" });
     if (els.addSectionBtn) els.addSectionBtn.textContent = tr({ en: "+ Add section", es: "+ Agregar seccion" });
-    if (els.printBtn) els.printBtn.textContent = tr({ en: "Print", es: "Imprimir" });
+    if (els.printBtn) els.printBtn.textContent = tr({ en: "Save PDF", es: "Guardar PDF" });
     if (els.saveTemplateBtn) els.saveTemplateBtn.textContent = tr({ en: "Save plan", es: "Guardar plan" });
     if (els.sendAthletesBtn) els.sendAthletesBtn.textContent = tr({ en: "Share plan", es: "Compartir plan" });
     if (els.assignCloseBtn) els.assignCloseBtn.textContent = tr({ en: "Close", es: "Cerrar" });
@@ -9065,6 +11877,23 @@
     if (state.readOnly) return;
     const target = event.target;
     if (!(target instanceof HTMLElement)) return;
+    if (target.matches('[data-action="exercise-details"], [data-action="exercise-minutes"]')) {
+      const categoryId = normalizeCategoryId(target.dataset.category);
+      const item = (state.schedule[categoryId] || []).find(entry => entry.id === target.dataset.itemId);
+      if (!item) return;
+      if (target.dataset.action === "exercise-details") item.notes = target.value;
+      else {
+        item.minutes = Math.max(0, Number(target.value) || 0);
+        if (categoryId !== "warm_up") {
+          state.categoryTimes[categoryId] = String((state.schedule[categoryId] || []).reduce((sum, entry) => sum + (Number(entry.minutes) || 0), 0));
+          const input = els.rows?.querySelector(`input[data-action="time-input"][data-category="${categoryId}"]`);
+          if (input) input.value = state.categoryTimes[categoryId];
+          updateTimeStatus();
+        }
+      }
+      persistDaily();
+      return;
+    }
 
     if (target.matches("input[data-action='time-input']")) {
       const categoryId = target.dataset.category;
@@ -9428,9 +12257,14 @@
       addLiftingExerciseToLibrary();
     });
 
-    els.printBtn?.addEventListener("click", () => {
-      if (!openBasicPrintWindow("wrestling")) {
-        window.print();
+    els.printBtn?.addEventListener("click", async () => {
+      const planName = String(state.activeTemplateName || "").trim() || tr({ en: "Daily Schedule", es: "Horario diario" });
+      try {
+        const bytes = await buildPlannerPlanPdfBytes(planName);
+        await deliverPlanPdfToDevice(bytes, buildPlanPdfFileName(planName));
+      } catch (error) {
+        console.warn("Planner PDF export failed", error);
+        if (!openBasicPrintWindow("wrestling")) window.print();
       }
     });
 

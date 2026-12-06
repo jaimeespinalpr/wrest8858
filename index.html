@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin >
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin >
   <link rel="preconnect" href="https://firebase.googleapis.com" crossorigin >
-  <link rel="preload" href="coach-planner.js?v=20260604-planner-edit-resilience1" as="script" >
+  <link rel="preload" href="coach-planner.js?v=20261205-ygn-planner1" as="script" >
   <link rel="preload" href="messages-domain.js?v=20260604-planner-edit-resilience1" as="script" >
   <link
     href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Teko:wght@500;600;700&display=swap"
@@ -1716,18 +1716,15 @@
                 <div id="plannerLogoPlaceholder">Setup logo in Customize</div>
               </div>
               <div class="planner-meta-boxes">
+                <label><span id="plannerLanguageLabel">Planner language</span><select id="plannerLanguageSelect"><option value="en">English</option><option value="es">Español</option></select></label>
                 <label>
-                  <span>Date</span>
+                  <span id="plannerDateLabel">Date</span>
                   <input type="date" id="wtpPlanDate">
                   <div class="planner-print-value" id="plannerDatePrintValue"></div>
                 </label>
                 <label>
-                  <span>Total Time (min)</span>
-                  <div class="planner-total-time-editor">
-                    <button type="button" class="ghost" id="plannerTotalTimeDownBtn" aria-label="Decrease total time">-</button>
-                    <input type="number" id="wtpTotalMinutes" min="0" value="90">
-                    <button type="button" class="ghost" id="plannerTotalTimeUpBtn" aria-label="Increase total time">+</button>
-                  </div>
+                  <span id="plannerTotalTimeLabel">Total Time (min)</span>
+                  <div class="planner-total-time-editor"><input type="number" id="wtpTotalMinutes" min="0" value="90" readonly aria-readonly="true"></div>
                   <div class="planner-print-value" id="plannerTotalTimePrintValue"></div>
                 </label>
               </div>
@@ -2586,6 +2583,6 @@
       parent.insertBefore(script, currentScript ? currentScript.nextSibling : null);
     }());
   </script>
-  <script src="app.js?v=20261203-auth-restore1"></script>
+  <script src="app.js?v=20261205-ygn-planner1"></script>
 </body>
 </html>
