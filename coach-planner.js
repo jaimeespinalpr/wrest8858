@@ -6069,10 +6069,11 @@
           es: `${phaseSecondsLeft}s restantes en esta fase`
         })
       : "";
+    const shouldRevealSequence = session.roundPhase === "show" && !session.instructionVisible;
     const sequenceHtml = (
-      session.showingSequence
+      shouldRevealSequence
         ? (session.sequence || []).map((name, index) => {
-            const active = session.showingSequence && index === session.showIndex;
+            const active = shouldRevealSequence && index === session.showIndex;
             return `
               <span
                 class="planner-mental-seq-item${active ? " active" : ""}"
@@ -6504,13 +6505,21 @@
     session.feedbackState = "";
     session.feedbackMessage = "";
     session.roundPhase = "show";
+    session.instructionVisible = false;
     session.roundPhaseEndsAt = performance.now() + MEMORY_SEQUENCE_SHOW_MS;
     const roundToken = makeId();
     session.roundToken = roundToken;
     renderMentalApp();
+    speakMentalNarration(tr({ en: "Remember the order, then repeat it.", es: "Memoriza el orden y luego repítelo." }));
+    const instructionDuration = supportsMentalNarration() && !state.mentalAudioMuted ? 2500 : 0;
     trackMentalTimer(setTimeout(() => {
       if (!isActiveMentalSession(session) || session.phase !== "playing" || session.roundToken !== roundToken) return;
-      session.showIndex = session.sequence.length;
+      session.instructionVisible = true;
+      session.roundPhaseEndsAt = performance.now() + MEMORY_SEQUENCE_SHOW_MS;
+      renderMentalApp();
+      trackMentalTimer(setTimeout(() => {
+        if (!isActiveMentalSession(session) || session.phase !== "playing" || session.roundToken !== roundToken) return;
+        session.showIndex = session.sequence.length;
       session.showingSequence = false;
       session.roundPhase = "answer";
       session.roundPhaseEndsAt = performance.now() + MEMORY_SEQUENCE_RESPONSE_MS;
@@ -6530,7 +6539,8 @@
           delay: MEMORY_SEQUENCE_WRONG_FEEDBACK_MS
         });
       }, MEMORY_SEQUENCE_RESPONSE_MS));
-    }, MEMORY_SEQUENCE_SHOW_MS));
+      }, MEMORY_SEQUENCE_SHOW_MS));
+    }, instructionDuration));
   }
 
   function initMemorySession(session) {
