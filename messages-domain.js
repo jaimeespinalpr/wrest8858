@@ -22,6 +22,7 @@ const messagesFilterTabs = document.getElementById("messagesFilterTabs");
 const messagesFilterAllBtn = document.getElementById("messagesFilterAllBtn");
 const messagesFilterAthletesBtn = document.getElementById("messagesFilterAthletesBtn");
 const messagesFilterParentsBtn = document.getElementById("messagesFilterParentsBtn");
+const messagesFilterCoachesBtn = document.getElementById("messagesFilterCoachesBtn");
 const messagesEmptyState = document.getElementById("messagesEmptyState");
 const messagesEmptyTitle = document.getElementById("messagesEmptyTitle");
 const messagesEmptyBody = document.getElementById("messagesEmptyBody");
@@ -78,8 +79,8 @@ const messagesShareHelp = document.getElementById("messagesShareHelp");
 const MESSAGES_COPY = {
   title: { en: "Messages", es: "Mensajes" },
   subtitle: {
-    en: "Team chat plus direct messaging between coaches, athletes, and parents.",
-    es: "Chat del equipo y mensajeria directa entre coaches, atletas y padres."
+    en: "Direct messaging between coaches, athletes, and parents.",
+    es: "Mensajería directa entre entrenadores, atletas y padres."
   },
   chip: { en: "Team + direct chats", es: "Equipo + chats directos" },
   workspaceChats: { en: "Chats", es: "Chats" },
@@ -121,8 +122,8 @@ const MESSAGES_COPY = {
     es: "Selecciona un contacto en la columna izquierda para abrir un chat directo."
   },
   emptyBodyAthlete: {
-    en: "Choose a coach or athlete from the left column to open a direct thread.",
-    es: "Selecciona a un coach o atleta en la columna izquierda para abrir un chat directo."
+    en: "Select New chat to contact any coach.",
+    es: "Selecciona Nuevo chat para contactar a cualquier entrenador."
   },
   emptyBodyParent: {
     en: "Choose a coach from the left column to open a direct thread.",
@@ -641,6 +642,7 @@ function normalizeMessagesThreadFilter(value = "") {
   const safe = String(value || "").trim().toLowerCase();
   if (safe === "athlete") return "athlete";
   if (safe === "parent") return "parent";
+  if (safe === "coach") return "coach";
   return "all";
 }
 
@@ -2172,10 +2174,11 @@ function rebuildMessageContactsDirectory(current = getMessagesCurrentUser()) {
   });
   messagesContactRows = sortMessageContacts(
     dedupeMessageContacts(
-      mergedRows.filter((contact) => canMessageContact(current, contact)),
+      mergedRows.filter((contact) => canViewMessageContact(current, contact)),
       current
     )
   );
+  refreshScopedDirectThreadSubscriptions(current);
   renderMessages();
 }
 
@@ -2278,28 +2281,29 @@ function isCoachLinkedParentPair(coachRecord = {}, parentRecord = {}) {
   return String(parentRecord.linkedCoachUid || "").trim() === String(coachRecord.uid || "").trim();
 }
 
-function canMessageContact(current, candidate) {
+// The directory and send permissions use the same normalized account roles.
+function canViewMessageContact(current, candidate) {
   if (!current?.uid || !candidate?.uid || candidate.uid === current.uid) return false;
-  const currentRole = normalizeMessageParticipantRole(current.role, current.email || "");
-  const candidateRole = normalizeMessageParticipantRole(candidate.role, candidate.email || "");
-  if (currentRole === "parent") {
-    if (candidateRole !== "coach") return false;
-    if (!isMessageParentStatusAllowed(current.status)) return false;
-    const linkedCoachUid = String(current.linkedCoachUid || getParentLinkedCoachUid() || "").trim();
-    return Boolean(linkedCoachUid && candidate.uid === linkedCoachUid);
-  }
-  if (currentRole === "athlete") {
-    if (candidateRole !== "coach") return false;
-    const linkedCoachUid = String(current.linkedCoachUid || getAthleteLinkedCoachUid() || "").trim();
-    return Boolean(linkedCoachUid && candidate.uid === linkedCoachUid);
-  }
-  if (currentRole === "coach") {
-    if (candidateRole === "coach") return true;
-    if (candidateRole === "athlete") return isCoachLinkedAthletePair(current, candidate);
-    if (candidateRole === "parent") return isCoachLinkedParentPair(current, candidate);
-    return false;
-  }
-  return false;
+  const role = normalizeMessageParticipantRole(current.role, current.email || "");
+  const target = normalizeMessageParticipantRole(candidate.role, candidate.email || "");
+  return role === "coach" || ((role === "athlete" || role === "parent") && target === "coach");
+}
+
+function canMessageContact(current, candidate) {
+  if (!canViewMessageContact(current, candidate)) return false;
+  const role = normalizeMessageParticipantRole(current.role, current.email || "");
+  const target = normalizeMessageParticipantRole(candidate.role, candidate.email || "");
+  if (role === "parent") return isMessageParentStatusAllowed(current.status);
+  if (role === "coach" && target === "parent") return isMessageParentStatusAllowed(candidate.status);
+  return true;
+}
+
+function getMessageDirectoryQueries(current, usersRef) {
+  if (isCoachMessagingUser(current)) return [{ key: "all", ref: usersRef }];
+  return [
+    { key: "coach", ref: usersRef.where("role", "==", "coach") },
+    { key: "admin", ref: usersRef.where("role", "==", "admin") }
+  ];
 }
 
 function getKnownMessageContactByUid(uid = "") {
@@ -2350,7 +2354,7 @@ function canMessageThread(current = getMessagesCurrentUser(), thread = null) {
     ? thread.participantIds.map((value) => String(value || "").trim()).filter(Boolean)
     : [];
   if (!participantIds.includes(current.uid)) return false;
-  if (isTeamChatThread(thread)) return true;
+  if (isTeamChatThread(thread)) return isCoachMessagingUser(current);
   const candidate = resolveMessageThreadContact(thread, current.uid);
   return canMessageContact(current, candidate);
 }
@@ -2373,28 +2377,19 @@ async function loadMessageContactsDirectory() {
     clearMessageContactSubscriptions();
     return;
   }
-
   const usersRef = firebaseFirestoreInstance.collection(FIREBASE_USERS_COLLECTION);
-  try {
-    const snapshot = await withTimeout(
-      usersRef.get(),
-      FIREBASE_OP_TIMEOUT_MS * 2,
-      "firestore_message_contacts_timeout"
-    );
-    const contacts = snapshot.docs
-      .map((doc) => normalizeMessageContactRecord(doc.id, doc.data() || {}))
-      .filter((contact) => Boolean(contact.uid));
-    messagesContactRows = sortMessageContacts(dedupeMessageContacts(
-      contacts.filter((contact) => canMessageContact(current, contact)),
-      current
-    ));
-  } catch (err) {
-    const code = String(err?.code || err?.message || "").toLowerCase();
-    if (!code.includes("permission-denied")) {
-      console.warn("Failed to load message contacts", err);
-    }
-    messagesContactRows = [];
-    setMessagesStatus(getMessageLoadErrorCopy(err), "error");
+  const queries = getMessageDirectoryQueries(current, usersRef);
+  const results = await Promise.allSettled(queries.map(async ({key, ref}) => ({
+    key, snapshot: await withTimeout(ref.get(), FIREBASE_OP_TIMEOUT_MS * 2, "firestore_message_contacts_timeout")
+  })));
+  if (getMessagesCurrentUser()?.uid !== current.uid) return;
+  const contacts = results.flatMap(result => result.status === "fulfilled"
+    ? result.value.snapshot.docs.map(doc => normalizeMessageContactRecord(doc.id, doc.data() || {})) : []);
+  messagesContactRows = sortMessageContacts(dedupeMessageContacts(
+    contacts.filter(contact => canViewMessageContact(current, contact)), current
+  ));
+  if (results.every(result => result.status === "rejected")) {
+    setMessagesStatus(getMessageLoadErrorCopy(results[0].reason), "error");
   }
 }
 
@@ -2402,21 +2397,58 @@ function subscribeToMessageContacts(current) {
   if (!current || !firebaseFirestoreInstance) return;
   clearMessageContactSubscriptions();
   const usersRef = firebaseFirestoreInstance.collection(FIREBASE_USERS_COLLECTION);
-  const unsubscribe = usersRef.onSnapshot((snapshot) => {
-      messagesContactSourceRows.set(
-        "all",
-        snapshot.docs.map((doc) => normalizeMessageContactRecord(doc.id, doc.data() || {}))
-      );
+  for (const {key, ref} of getMessageDirectoryQueries(current, usersRef)) {
+    const unsubscribe = ref.onSnapshot(snapshot => {
+      if (getMessagesCurrentUser()?.uid !== current.uid) return;
+      messagesContactSourceRows.set(key, snapshot.docs.map(doc => normalizeMessageContactRecord(doc.id, doc.data() || {})));
       rebuildMessageContactsDirectory(current);
-    }, (err) => {
-      const code = String(err?.code || err?.message || "").toLowerCase();
-      if (!code.includes("permission-denied")) {
-        console.warn("Failed to subscribe to contacts", err);
-      }
+    }, err => {
+      console.warn("Failed to subscribe to contact group", key, err);
       setMessagesStatus(getMessageLoadErrorCopy(err), "error");
       renderMessages();
     });
-  messagesContactUnsubs.push(unsubscribe);
+    messagesContactUnsubs.push(unsubscribe);
+  }
+}
+
+let scopedDirectThreadKey = "";
+function refreshScopedDirectThreadSubscriptions(current) {
+  if (!current || isCoachMessagingUser(current) || messagesSessionUid !== current.uid) return;
+  const key = current.uid + ":" + messagesContactRows.filter(c => canMessageContact(current, c)).map(c => c.uid).sort().join(",");
+  if (key !== scopedDirectThreadKey && messagesThreadsUnsub) subscribeToMessageThreads(current);
+}
+
+// Non-coaches subscribe to individual, permitted coach conversations, not
+// the entire thread collection. Firestore rules validate each document.
+function getScopedMessageThreadSource(threadsRef, current) {
+  if (isCoachMessagingUser(current)) {
+    scopedDirectThreadKey = "";
+    return threadsRef.where("participantIds", "array-contains", current.uid);
+  }
+  const contacts = messagesContactRows.filter(c => canMessageContact(current, c));
+  scopedDirectThreadKey = current.uid + ":" + contacts.map(c => c.uid).sort().join(",");
+  return {
+    onSnapshot(onNext, onError) {
+      const docs = new Map();
+      let active = true;
+      const emit = () => { if (active) onNext({docs: Array.from(docs.values())}); };
+      const unsubs = contacts.map(contact => {
+        const id = buildDirectMessageThreadId(current.uid, contact.uid);
+        return threadsRef.doc(id).onSnapshot(snapshot => {
+          if (!active) return;
+          if (snapshot.exists) docs.set(id, snapshot); else docs.delete(id);
+          emit();
+        }, error => {
+          if (!active) return;
+          docs.delete(id);
+          console.warn("Direct conversation unavailable", error?.code || "");
+          emit();
+        });
+      });
+      if (!contacts.length) Promise.resolve().then(emit);
+      return () => { active = false; unsubs.forEach(unsub => unsub()); };
+    }
+  };
 }
 
 function subscribeToMessageFeed(threadId) {
@@ -2426,6 +2458,7 @@ function subscribeToMessageFeed(threadId) {
   }
   messagesFeedRows = [];
   if (!threadId) return;
+  if (!canMessageThread(getMessagesCurrentUser(), messagesThreadRows.find(thread => thread.id === threadId))) return;
 
   const threadsRef = getMessageThreadsCollectionRef();
   if (!threadsRef) return;
@@ -2469,6 +2502,9 @@ function subscribeToMessageFeed(threadId) {
 
 function selectMessageThread(threadId, { openInCompact = false } = {}) {
   if (!threadId) return;
+  const current = getMessagesCurrentUser();
+  const allowed = messagesThreadRows.find(thread => thread.id === threadId);
+  if (!canMessageThread(current, allowed)) return;
   const previousThreadId = String(messagesSelectedThreadId || "").trim();
   if (previousThreadId && previousThreadId !== threadId) {
     clearMessagesTypingTimer();
@@ -2526,8 +2562,7 @@ function subscribeToMessageThreads(current) {
 
   setMessagesStatus(MESSAGES_COPY.loading, "");
   messagesThreadsSubscribedAt = Date.now();
-  messagesThreadsUnsub = threadsRef
-    .where("participantIds", "array-contains", uid)
+  messagesThreadsUnsub = getScopedMessageThreadSource(threadsRef, current)
     .onSnapshot((snapshot) => {
       const previousRowsById = new Map(messagesThreadRows.map((thread) => [thread.id, thread]));
       const syncedRows = sortMessageThreads(
@@ -2633,7 +2668,7 @@ function createLocalTeamChatThreadRecord(current = getMessagesCurrentUser(), exi
 
 async function ensureTeamChatThread(current = getMessagesCurrentUser()) {
   const threadsRef = getMessageThreadsCollectionRef();
-  if (!current?.uid || !threadsRef) return null;
+  if (!current?.uid || !threadsRef || !isCoachMessagingUser(current)) return null;
   const threadRef = threadsRef.doc(TEAM_CHAT_THREAD_ID);
   const now = new Date().toISOString();
   const snapshot = await withTimeout(
@@ -2760,7 +2795,7 @@ async function findOrHydrateMessageContact(contactUid) {
   const safeUid = String(contactUid || "").trim();
   if (!safeUid || !firebaseFirestoreInstance) return null;
   let contact = messagesContactRows.find((item) => item.uid === safeUid) || null;
-  if (contact) return contact;
+  if (contact) return canMessageContact(getMessagesCurrentUser(), contact) ? contact : null;
   try {
     const snapshot = await withTimeout(
       firebaseFirestoreInstance.collection(FIREBASE_USERS_COLLECTION).doc(safeUid).get(),
@@ -2868,12 +2903,15 @@ async function appendMessageToThread({
   const safeThreadId = String(threadId || "").trim();
   const isTeamThread = safeThreadId === TEAM_CHAT_THREAD_ID;
   const safeText = String(text || "").trim();
+  const current = getMessagesCurrentUser();
   const senderProfile = normalizeMessageParticipantProfile(sender || {});
   const participantProfiles = buildMessageParticipantProfiles(participants);
   const normalizedAttachments = Array.isArray(attachments)
     ? attachments.map((entry) => normalizeMessageAttachment(entry)).filter((entry) => entry.assetPath)
     : [];
   const normalizedTags = normalizeLooseTagList(messageTags);
+  const recipient = participantProfiles.find(p => p.uid !== senderProfile.uid);
+  if (!current?.uid || senderProfile.uid !== current.uid || (isTeamThread ? !isCoachMessagingUser(current) : !canMessageContact(current, getKnownMessageContactByUid(recipient?.uid) || recipient))) throw new Error("message_contact_not_allowed");
   if (!threadsRef || !safeThreadId || !safeText || !senderProfile.uid || (!isTeamThread && participantProfiles.length < 2)) {
     throw new Error("firestore_not_configured");
   }
@@ -2953,8 +2991,8 @@ async function openMessageThreadForContact(contactRef) {
   if (!contact || !current) return;
   if (!canMessageContact(current, contact)) {
     setMessagesStatus({
-      en: "You can only message linked coach-athlete-parent accounts.",
-      es: "Solo puedes enviar mensajes a cuentas vinculadas de coach-atleta-padre."
+      en: "This contact is not available for your account role.",
+      es: "Este contacto no está disponible para el rol de tu cuenta."
     }, "error");
     renderMessages();
     return;
@@ -3015,7 +3053,7 @@ async function openDirectMessageThreadWithRetry(contactUid, attempts = 5) {
 }
 
 function getGroupedMessageContacts(current) {
-  const rows = [...messagesContactRows];
+  const rows = messagesContactRows.filter(contact => canViewMessageContact(current, contact));
   const coaches = rows.filter((contact) => contact.role === "coach");
   const athletes = rows.filter((contact) => contact.role === "athlete");
   const parents = rows.filter((contact) => contact.role === "parent");
@@ -3028,8 +3066,7 @@ function getGroupedMessageContacts(current) {
 
   if (isAthleteRole(current?.role)) {
     return [
-      { key: "coach", title: pickCopy(MESSAGES_COPY.coachesSection), rows: coaches, priority: true },
-      { key: "athlete", title: pickCopy(MESSAGES_COPY.athletesSection), rows: athletes, priority: false }
+      { key: "coach", title: pickCopy(MESSAGES_COPY.coachesSection), rows: coaches, priority: true }
     ].filter((group) => group.rows.length);
   }
 
@@ -3057,9 +3094,9 @@ function buildMessageContactCard(contact, current, { priority = false, onSelect 
     card.classList.add("active");
   }
   const roleLabel = getRoleLabelEnglish(contact.role);
-  const secondaryLine = contact.role === "athlete" && contact.linkedCoachUid
-    ? `${roleLabel} - ${currentLang === "es" ? "Mismo staff" : "Same staff"}`
-    : roleLabel;
+  const allowed = canMessageContact(current, contact);
+  card.disabled = !allowed;
+  const secondaryLine = allowed ? roleLabel : roleLabel + (currentLang === "es" ? " · Pendiente de verificación" : " · Verification required");
   card.innerHTML = `
     <span class="messages-contact-chip-main">
       <span class="wpl-avatar wpl-avatar-sm messages-contact-avatar"></span>
@@ -3614,14 +3651,19 @@ function renderMessagesWorkspaceNav() {
 }
 
 function renderMessagesFilterTabs() {
+  const coach = isCoachMessagingUser(getMessagesCurrentUser());
+  if (!coach) messagesThreadFilter = "all";
   const defs = [
     { el: messagesFilterAllBtn, filter: "all", copy: MESSAGES_COPY.filtersAll },
+    { el: messagesFilterCoachesBtn, filter: "coach", copy: MESSAGES_COPY.coachesSection },
     { el: messagesFilterAthletesBtn, filter: "athlete", copy: MESSAGES_COPY.filtersAthletes },
     { el: messagesFilterParentsBtn, filter: "parent", copy: MESSAGES_COPY.filtersParents }
   ];
   defs.forEach(({ el, filter, copy }) => {
     if (!el) return;
     el.textContent = pickCopy(copy);
+    el.hidden = !coach && filter !== "all";
+    el.classList.toggle("hidden", el.hidden);
     const active = messagesThreadFilter === filter;
     el.classList.toggle("active", active);
     el.setAttribute("aria-selected", active ? "true" : "false");
@@ -4027,7 +4069,7 @@ function getMessageThreadPreviewText(thread = {}) {
 
 function renderMessagesThreadList(current) {
   if (!messageList) return;
-  const showThreadDirectory = true;
+  const showThreadDirectory = !messagesContactsDirectory || messagesContactsDirectory.classList.contains("hidden");
   messageList.classList.toggle("hidden", !showThreadDirectory);
   if (!showThreadDirectory) {
     messageList.innerHTML = "";
@@ -4642,7 +4684,19 @@ function renderMessages() {
       ? MESSAGES_COPY.sidebarHintCoach
       : MESSAGES_COPY.sidebarHintAthlete;
   setTextContent(messagesSidebarHint, sidebarHint);
-  setTextContent(messagesOpenContactsBtn, MESSAGES_COPY.openContactsBtn);
+  const contactsOpen = messagesContactsDirectory && !messagesContactsDirectory.classList.contains("hidden");
+  setTextContent(messagesOpenContactsBtn, contactsOpen ? { en:"Close", es:"Cerrar" } : MESSAGES_COPY.openContactsBtn);
+  if (messagesOpenContactsBtn) messagesOpenContactsBtn.disabled = !current;
+  if (contactsOpen && current) {
+    setTextContent(messagesSidebarTitle, {en:"New chat",es:"Nuevo chat"});
+    setTextContent(messagesSidebarHint, {en:"Available contacts",es:"Contactos disponibles"});
+    renderMessageContactDirectory(messagesContactsDirectory, current, {showToggle:false, forceExpanded:true, onContactSelect: async contact => {
+      messagesContactsDirectory.classList.add("hidden");
+      messageList.classList.remove("hidden");
+      messagesFilterTabs?.classList.remove("hidden");
+      await openMessageThreadForContact(contact);
+    }});
+  }
   if (messagesSearchInput) {
     messagesSearchInput.placeholder = pickCopy(MESSAGES_COPY.searchPlaceholder);
     if (messagesSearchInput.value !== messagesSearchQuery) {
